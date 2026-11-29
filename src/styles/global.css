@@ -367,6 +367,45 @@ button {
   }
 }
 
+/* ===== شبكة الهيرو على الهاتف: صفّان قابلان للسحب يدوياً (بدون حركة تلقائية) ===== */
+.hero-marquee {
+  --hero-gutter: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* وحدات القائمة (cqw) لحساب عرض البطاقة نسبةً لعرض الشريط */
+  container-type: inline-size;
+  /* يمتدّ إلى أطراف الشاشة مع بقاء حجم البطاقة كما هو */
+  width: calc(100% + 2 * var(--hero-gutter));
+  margin-inline: calc(-1 * var(--hero-gutter));
+  /* تمرير أفقي بسلاسة + التصاق البطاقات بعد السحب */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--hero-gutter);
+  scrollbar-width: none;
+  /* تلاشٍ ناعم عند حافتي الشاشة */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--hero-gutter), #000 calc(100% - var(--hero-gutter)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--hero-gutter), #000 calc(100% - var(--hero-gutter)), transparent 100%);
+}
+.hero-marquee::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 640px) {
+  .hero-marquee { --hero-gutter: 2.5rem; }
+}
+.hero-marquee__track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  padding-inline: var(--hero-gutter);
+}
+.hero-marquee__card {
+  flex: 0 0 auto;
+  /* نفس حجم بطاقة الشبكة الحالية: بطاقتان + فجوة gap-3 داخل عرض المحتوى */
+  width: calc((100cqw - 2 * var(--hero-gutter) - 0.75rem) / 2);
+  scroll-snap-align: start;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal { opacity: 1; transform: none; transition: none; }

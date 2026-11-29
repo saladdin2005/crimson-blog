@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
+import HeroCard from '../components/HeroCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import RepostFeed from '../components/RepostFeed.astro';
 import { site, categories, type Lang } from '../data/site';
@@ -18,8 +19,11 @@ const all = (await getCollection('articles'))
   .filter((a) => a.id.startsWith(`${lang}/`))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-// الهيرو: أول 4 مقالات كبطاقات طويلة (نمط أراجيك)
+// الهيرو: أول 4 مقالات كبطاقات طويلة (نمط أراجيك) — للشاشات الأكبر
 const hero = all.slice(0, 4);
+// صفّا الهيرو على الهاتف (سحب يدوي): صفّ بالـ4 الأحدث ثم ما بعدها
+const heroRow1 = all.slice(0, 4);
+const heroRow2 = all.slice(4, 8);
 // عدد الأعمدة يتكيّف مع عدد البطاقات كي لا تبقى فجوة فارغة
 const heroCols =
   hero.length >= 4
@@ -37,9 +41,9 @@ const feed = all;
   <!-- ===== عمود إعادات القرّاء: يسار العربية / يمين الإنجليزية ===== -->
   <RepostFeed slot="rail" lang={lang} />
 
-  <!-- ===== الهيرو: بطاقات طويلة بزوايا دائرية (نمط أراجيك) ===== -->
+  <!-- ===== الهيرو على الشاشات الأكبر: شبكة ثابتة (نمط أراجيك) ===== -->
   {hero.length > 0 && (
-    <section class={`grid grid-cols-2 gap-3 ${heroCols}`} aria-label={lang === 'ar' ? 'أبرز الأخبار' : 'Top stories'}>
+    <section class={`hidden md:grid grid-cols-2 gap-3 ${heroCols}`} aria-label={lang === 'ar' ? 'أبرز الأخبار' : 'Top stories'}>
       {hero.map((a, i) => {
         const cat = categories[a.data.category];
         const slug = a.id.split('/').pop();
@@ -69,6 +73,29 @@ const feed = all;
               <p class="mt-1 text-xs font-medium text-stone-200">#{cat[lang]}</p>
             </div>
           </a>
+        );
+      })}
+    </section>
+  )}
+
+  <!-- ===== الهيرو على الهاتف: شريطان متحرّكان — الأول من اليمين لليسار والثاني من اليسار لليمين ===== -->
+  {hero.length > 0 && (
+    <section class="flex flex-col gap-3 md:hidden" aria-label={lang === 'ar' ? 'أبرز الأخبار' : 'Top stories'}>
+      {[heroRow1, heroRow2].map((row, rowIdx) => {
+        if (row.length === 0) return null;
+        return (
+          <div class="hero-marquee">
+            <div class="hero-marquee__track">
+              {row.map((a, i) => (
+                <HeroCard
+                  article={a}
+                  lang={lang}
+                  class="hero-marquee__card"
+                  priority={rowIdx === 0 && i === 0}
+                />
+              ))}
+            </div>
+          </div>
         );
       })}
     </section>

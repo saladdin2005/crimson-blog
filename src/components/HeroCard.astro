@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import { categories, type Lang } from '../data/site';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  lang: Lang;
+  /** تحميل الصورة الأولى فوراً وبأولوية عالية */
+  priority?: boolean;
+  /** عرض البطاقة (للشريط المتحرك) */
+  class?: string;
+  /** النسخة المكرّرة في الشريط: تُستبعد من قارئ الشاشة */
+  duplicate?: boolean;
+}
+
+const { article, lang, priority = false, class: className = '', duplicate = false } = Astro.props;
+const cat = categories[article.data.category];
+const slug = article.id.split('/').pop();
+---
+<a
+  href={`/${lang}/articles/${slug}`}
+  class={`group relative block overflow-hidden rounded-t-2xl shadow-sm ring-1 ring-black/5 transition duration-300 hover:shadow-xl hover:shadow-stone-900/10 ${className}`}
+  dir={lang === 'ar' ? 'rtl' : 'ltr'}
+  aria-hidden={duplicate ? 'true' : undefined}
+  tabindex={duplicate ? '-1' : undefined}
+>
+  <Cover article={article} lang={lang} priority={priority} class="w-full aspect-[3/4]" />
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/85 via-black/35 to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 flex flex-col justify-end p-3 pb-7 sm:p-3.5 sm:pb-8">
+    <h2 class="font-display line-clamp-3 font-bold leading-[1.8] text-white text-[1.05rem]">
+      {article.data.title}
+    </h2>
+    <p class="mt-1 text-xs font-medium text-stone-200">#{cat[lang]}</p>
+  </div>
+</a>
