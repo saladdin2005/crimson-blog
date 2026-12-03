@@ -18,6 +18,8 @@ When scientists study the history of ancient animals or plants, they find fossil
 
 Ancient inscriptions show how humanity moved from simple symbols to organized writing, a development that came long after spoken language. For this reason, nineteenth-century linguists decided to focus on studying languages whose histories are known and can be compared against evidence, rather than wasting time on baseless guesses about "the first word ever spoken." One of the most famous expressions of this shift was the 1866 decision by the Linguistic Society of Paris to stop accepting purely speculative papers on the origin of language or on inventing a single universal language, and to direct scientific research toward what can be tested and verified.
 
+![Ancient Egyptian hieroglyphic inscription with rows of symbols carved on a stone wall](/images/language-evolution-hieroglyphs.webp)
+
 ## Jean-Jacques Rousseau in *Essay on the Origin of Languages*: Feeling Before Need
 
 Despite that scientific caution, Jean-Jacques Rousseau's *Essay on the Origin of Languages* — written in the mid-eighteenth century and published after his death in 1781 — remains an important work for understanding humanity's relationship to speech. Rousseau was not recording literal historical events; he was posing a psychological and human question: what drove humans to speak in the first place?
@@ -69,6 +71,8 @@ When we use a language every day, it interacts with our lives and changes slowly
 **Changes in pronunciation and forms:** Some sounds may become softer or easier to pronounce over time, or certain forms in everyday speech may change to keep up with the speed of conversation.
 
 **Changes in meaning and borrowing words:** An old word may take on a new meaning, or a language may borrow a word from another language to name something new (such as the names of devices, inventions, or foods), which people then adapt to fit the pronunciation of their own language.
+
+![Word cloud of foreign and European words in varied scripts and letters](/images/language-evolution-wordcloud.webp)
 
 **Diglossia:** A term introduced by linguist Charles Ferguson in 1959 to describe a society in which people use two levels of language: a formal or standard level used in writing, education, news, and public speeches, and an everyday level used at home and in the street. In the Arab world, we live this interaction daily between Modern Standard Arabic and local dialects and colloquials, where people combine the formal register in official situations with the vernacular in everyday talk.
 
