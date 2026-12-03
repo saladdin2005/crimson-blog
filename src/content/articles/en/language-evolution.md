@@ -12,6 +12,8 @@ readTime: 9
 
 Language is not merely a list of words or a set of rules we memorize at school; it is a means of living and communicating, a long story passed down through generations. Since the first human being uttered meaningful sounds, languages have never stopped changing: some branch out, some borrow words from others, some are revived, while others decline as their speaker communities shrink.
 
+![The “علومي” logo with Arabic words related to science and research: question, experiment, theory, conclusion](/images/language-evolution-banner.webp)
+
 ## First: How Did Speech Begin — and Why Do We Have No "Fossils" of Sound?
 
 When scientists study the history of ancient animals or plants, they find fossils (that is, petrified remains preserved in rocks). In the history of speech, however, the problem is that sound disappears the moment it is uttered and leaves no physical trace in the ground. Writing too — drawing letters or symbols on clay, paper, or stone — appeared far later than speech itself; humans went on speaking aloud for thousands of years before they learned how to write.
@@ -36,9 +38,13 @@ Where Rousseau focused on feeling at the beginning, the historian and thinker Ab
 
 Ibn Khaldun defines language simply as "the speaker's expression of his intent" — the way a person makes clear to others what he wants to say. He then uses the word *faculty* (malaka), meaning the well-established skill that becomes easy and automatic through repeated training, like the skill of a carpenter, a calligrapher, or a swimmer. For him, language is not merely memorizing words in the mind, but a practical skill that grows through daily use.
 
+![A human head drawn as a pile of books, with a person climbing a ladder of books to switch on a light above](/images/language-evolution-mind.webp)
+
 ### Ibn Khaldun's Key Ideas for Understanding Language
 
 **Hearing comes first:** Ibn Khaldun says that "hearing is the parent of linguistic faculties" — that is, the ear opens the door first. A child hears family and community, then imitates them, and through daily repetition masters speech without initially needing to study grammar rules. This is why he distinguishes between those who genuinely possess the ability to speak fluently and those who merely memorize grammar rules in theory without being able to apply them in practice.
+
+![A student standing before a blackboard in a sunlit classroom](/images/language-evolution-classroom.webp)
 
 **Mixing with people changes speech:** Ibn Khaldun observes that people's way of speaking changes when they move from one place to another, mix with new societies and cultures, or see their living conditions change. Speech is thus shaped by social reality and daily contact among human beings.
 
