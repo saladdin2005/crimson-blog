@@ -12,8 +12,6 @@ readTime: 9
 
 Language is not merely a list of words or a set of rules we memorize at school; it is a means of living and communicating, a long story passed down through generations. Since the first human being uttered meaningful sounds, languages have never stopped changing: some branch out, some borrow words from others, some are revived, while others decline as their speaker communities shrink.
 
-![The “علومي” logo with Arabic words related to science and research: question, experiment, theory, conclusion](/images/language-evolution-banner.webp)
-
 ## First: How Did Speech Begin — and Why Do We Have No "Fossils" of Sound?
 
 When scientists study the history of ancient animals or plants, they find fossils (that is, petrified remains preserved in rocks). In the history of speech, however, the problem is that sound disappears the moment it is uttered and leaves no physical trace in the ground. Writing too — drawing letters or symbols on clay, paper, or stone — appeared far later than speech itself; humans went on speaking aloud for thousands of years before they learned how to write.
