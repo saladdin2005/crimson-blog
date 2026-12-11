@@ -48,6 +48,8 @@ Fates collide when Eşref meets Nisan Akyol, a talented young woman who dreams o
 - **The security trap:** Nisan is not merely a passing artist; she has been coerced into working as a secret informant for the police by officer Çiğdem Serim, in order to bring Eşref down and dismantle his empire.
 - **The buried secret:** The great revelation on which the series' knot is built is that Nisan is herself the “Rüya” for whom Eşref has spent his life searching, without realizing it at first — leaving Nisan torn between her duty as an informant and her true feelings for the man she is supposed to destroy.
 
+<img src="/images/esref-inline-1.jpg" alt="Eşref Tek and Nisan in a romantic scene from ‘Eşref Rüya’" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ### 3. The Course of Events in Season One (Episodes 1–13)
 
 Season one establishes the rules of the game in Istanbul: Eşref confronts the Zerfani clan, led by Nusret Ağa and his son İzzet, after a bloody ambush in which he saves Nisan. In parallel with Eşref's growing feelings for Nisan and her attempts to hide her identity as an informant, an internal rift begins inside the “Orphans”: resentment ignites in the heart of Kadir Yanık — who was like a brother to Eşref — out of greed for succeeding Yakup Baba. Season one ends with a dramatic earthquake: the spiritual father Yakup Baba is killed by Kadir, the latter seizes Eşref's home and hotel, and Eşref sacrifices himself by confessing to a crime to protect Nisan and entering prison.
@@ -71,11 +73,15 @@ The dramatic circles close in the final episode with breath-stopping decisive co
 
 Time jumps ten years forward: Nisan and her daughter have founded the “Eşref Tek Youth Center” in his memory, and the daughter finds in the car's drawer a digital memory (a flash drive) on which Eşref left moving farewell messages to his loved ones — a scene that combined emotional resolution with a symbolic question that sparked wide debate among viewers.
 
+<img src="/images/esref-inline-6.jpg" alt="Eşref's classic car ‘Fıstık’" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ## Third: The Complete Guide to All the Series' Characters (Leads, Supporting Cast and Antagonists)
 
 The series contains a wide network of central and secondary characters who shaped its dramatic fabric across 47 episodes:
 
 ### 1. The Core Circle and the “Orphans” Family
+
+<img src="/images/esref-inline-2.jpg" alt="Eşref Tek and his companions from the ‘Orphans’ organization" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 - **Eşref Tek — (Çağatay Ulusoy):** leader of the “Orphans” after Yakup Baba; a man who combines field ruthlessness with emotional tenderness, driven by the memory of a girl he saw in childhood and named “Rüya”.
 - **Nisan Akyol / Rüya — (Demet Özdemir):** an ambitious young singer forced to work as a police informant against Eşref, who later discovers that she is his lost love “Rüya”, and the biological daughter of “İhtiyar” and Gülümser Aygün.
@@ -92,6 +98,8 @@ The series contains a wide network of central and secondary characters who shape
 - **“Kasap” (The Butcher) — (Galip Erdal):** a member who joined the “Orphans” during Kadir's control of the organization.
 - **“Kaptan” (The Captain) — (Muttalip Müjdeci):** one of the “Orphans” under Kadir's leadership.
 - **Yetim Ömer (Orphan Ömer) — (Seyhan Kuzey Kıskaçıoğlu in childhood / Onur Özer as a young man):** a child who lost his family at an early age and was taken in by Eşref, appearing as a young man in the final episode.
+
+<img src="/images/esref-inline-4.jpg" alt="Eşref Tek sitting inside his classic car ‘Fıstık’" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ### 2. The Security and Justice Front
 
@@ -134,6 +142,8 @@ The series contains a wide network of central and secondary characters who shape
 
 The auditory and visual side played an essential role in the series' success: composer Aytuğ Yargıç delivered a complete musical album containing more than 45 original pieces that combined melancholy Eastern instruments (such as the tanbur and oud) with dark orchestral rhythms. Among the album's most prominent tracks that became icons with the audience: “Siz Hepiniz Eşref Tek” (You Are All Eşref Tek), “Rüya İlk Göz Yaşım” (Rüya, My First Tear), “Karanlığın Kanunu” (The Law of Darkness), and “Bir Zamanlar Masumduk” (Once We Were Innocent). Demet Özdemir's live vocal performances in the hotel scenes also added a dramatic dimension that connected the plot directly to the music.
 
+<img src="/images/esref-inline-3.jpg" alt="Nisan Akyol in her red coat in a scene from the series" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ## Fifth: Fact-Checking — Is *Eşref Rüya* Based on a True Story?
 
 With the series' enormous popular success, narratives spread across social media and Turkish news sites claiming that the series was adapted literally from the biography of a real mafia boss in Istanbul. To ensure the highest degree of journalistic accuracy, a clear distinction must be made between the circulated legend and the documented facts:
@@ -154,3 +164,5 @@ After reviewing the official sources of the production company (TİMSBİ Product
 The echoes of the series did not stop at its forty-seventh episode; given the overwhelming popularity of the protagonist, the production company announced an independent spin-off titled *Eşref Tek*, consisting of 8 episodes, directed by Uluç Bayraktar, written by Ethem Özışık, and starring Çağatay Ulusoy alongside Aybüke Pusat and Görkem Sevindik. It recounts the early years of Eşref's entry into the underworld and the beginnings of his friendship with Kadir before the events of the main series.
 
 With this integrated dramatic construction, the psychological depth of its characters, and the masterful visual and musical execution, *Eşref Rüya* managed to transcend being merely a traditional action series, offering a modern tragic treatment of a man who possessed every key to power in the darkness, yet remained until his last breath searching for the light of a single childhood memory.
+
+<img src="/images/esref-inline-5.jpg" alt="A symbolic image of Eşref Tek on a hundred-dollar bill" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
