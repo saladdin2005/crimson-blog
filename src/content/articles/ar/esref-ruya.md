@@ -4,7 +4,7 @@ description: "من قصر أشرف في ساري ير إلى خانات إسطن
 lang: ar
 category: art
 date: 2026-12-11
-image: "/images/esref-ruya-cover.jpg"
+image: "/images/esref-ruya-first-cover.jpg"
 author: you
 tags: ["حلم أشرف", "مسلسلات تركية", "دراما", "مافيا", "إسطنبول"]
 readTime: 14
@@ -12,7 +12,7 @@ readTime: 14
 
 استطاع المسلسل التركي «حلم أشرف» (Eşref Rüya) أن يرسّخ مكانته كأحد أضخم الإنتاجات الدرامية وأكثرها تأثيراً في المشهد التلفزيوني التركي والعربي خلال عامي 2025 و2026. لم يكتفِ العمل بجمع نجمين من الصف الأول هما شاتاي أولوسوي (Çağatay Ulusoy) وديميت أوزديمير (Demet Özdemir)، بل نسج عالماً درامياً يتأرجح ببراعة بين قسوة الجريمة المنظمة وهشاشة الحنين الطفولي. هذا المزيج دفع قطاعاً واسعاً من الجمهور والصحافة الشعبية للبحث عن جذور واقعية لشخصية «أشرف تك» وحبيبته «رؤيا»، ليتحول المسلسل إلى ظاهرة ثقافية تتقاطع فيها الحقائق الإنتاجية بالأساطير الحضرية.
 
-<img src="/images/esref-ruya-portrait.jpg" alt="أشرف تك ونيسان في مشهد من مسلسل «حلم أشرف»" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+<img src="/images/esref-ruya-first-portrait.jpg" alt="شاتاي أولوسوي في دور أشرف تك أمام خلفية إسطنبول" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## أولاً: البطاقة التقنية والإنتاجية الشاملة
 

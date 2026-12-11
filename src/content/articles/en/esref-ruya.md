@@ -4,7 +4,7 @@ description: "From Eşref's mansion in Sarıyer to Istanbul's historic hans: a f
 lang: en
 category: art
 date: 2026-12-11
-image: "/images/esref-ruya-cover.jpg"
+image: "/images/esref-ruya-first-cover.jpg"
 author: you
 tags: ["Eşref Rüya", "Turkish series", "drama", "mafia", "Istanbul"]
 readTime: 14
@@ -12,7 +12,7 @@ readTime: 14
 
 The Turkish series *Eşref Rüya* has established itself as one of the biggest and most influential dramatic productions in the Turkish and Arab television landscape during 2025 and 2026. It did more than bring together two top-tier stars, Çağatay Ulusoy and Demet Özdemir: it wove a dramatic world that swings skillfully between the brutality of organized crime and the fragility of childhood longing. That mixture pushed a wide swath of audiences and the popular press to search for real-life roots for the character of Eşref Tek and his beloved "Rüya", turning the series into a cultural phenomenon where production facts intersect with urban legends.
 
-<img src="/images/esref-ruya-portrait.jpg" alt="Eşref Tek and Nisan in a scene from ‘Eşref Rüya’" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+<img src="/images/esref-ruya-first-portrait.jpg" alt="Çağatay Ulusoy as Eşref Tek with Istanbul in the background" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## First: The Complete Technical and Production Profile
 
