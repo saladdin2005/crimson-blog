@@ -1,0 +1,569 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import LibraryCover from '../../../../../components/library/LibraryCover.astro';
+import LibraryNav from '../../../../../components/library/LibraryNav.astro';
+import SaveButton from '../../../../../components/library/SaveButton.astro';
+import VocabSheet from '../../../../../components/library/VocabSheet.astro';
+import { posts } from '../../../../../data/library/posts';
+import { stories } from '../../../../../data/library/stories';
+import { articles } from '../../../../../data/library/articles';
+import { libraryPath } from '../../../../../utils/library';
+import { site, type Lang } from '../../../../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ar' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const L = lang === 'ar';
+const exploreHref = libraryPath(lang);
+const firstPost = posts[0];
+const firstStory = stories[firstPost.story_id];
+
+const levels = ['A1', 'A2', 'B1', 'B2'] as const;
+const levelTotals = Object.fromEntries(levels.map((lv) => [lv, posts.filter((p) => p.level === lv).length])) as Record<
+  (typeof levels)[number],
+  number
+>;
+
+const articleEntries = articles.flatMap((article) => {
+  const post = posts.find((p) => p.id === article.post_id);
+  return post ? [{ article, post, story: stories[post.story_id] }] : [];
+});
+
+const totalPractice = posts.reduce(
+  (n, post) => n + post.lesson.practice.reduce((m, passage) => m + passage.questions.length, 0),
+  0,
+);
+
+const copy = {
+  back: L ? 'شبكة الاستكشاف' : 'Explore grid',
+  kicker: L ? 'مكتبتي الشخصية' : 'My personal library',
+  title: L ? 'مكتبتي' : 'My Library',
+  lead: L
+    ? 'تقدّمك، محفوظاتك، وخطوتك الجاية — كل حاجة في مكان واحد.'
+    : 'Your progress, saved lessons, and your next step — all in one place.',
+  overall: L ? 'التقدم الكلي' : 'Overall progress',
+  lessons: L ? 'دروس' : 'lessons',
+  done: L ? 'مكتمل' : 'Completed',
+  practice: L ? 'إجابة تدريب' : 'practice answers',
+  saved: L ? 'محفوظ' : 'Saved',
+  path: L ? 'مسار المستويات' : 'Level path',
+  continueKicker: L ? 'كمّل من هنا' : 'Continue learning',
+  continueCta: L ? 'كمّل الدرس' : 'Continue',
+  reviewCta: L ? 'راجع درس' : 'Review a lesson',
+  startCta: L ? 'ابدأ الدرس' : 'Start lesson',
+  practiceCta: L ? 'كمّل التدريب' : 'Continue practice',
+  resumeCta: L ? 'ارجع للثريد' : 'Resume thread',
+  upnext: L ? 'اللي بعده' : 'Up next',
+  tabSaved: L ? 'بوستات محفوظة' : 'Saved posts',
+  tabArticles: L ? 'مقالات محفوظة' : 'Saved articles',
+  tabDone: L ? 'دروس مكتملة' : 'Completed',
+  emptySaved: L ? 'لسه محفظتش بوست. دوس على أيقونة الحفظ في أي بوست.' : 'No saved posts yet. Tap the bookmark on any post.',
+  emptyArticles: L ? 'لسه محفظتش مقال. افتح أي مقال واضغط حفظ.' : 'No saved articles yet. Open any article and tap save.',
+  emptyDone: L ? 'لسه مكملتش درس. ابدأ من شبكة الاستكشاف.' : 'No completed lessons yet. Start from the explore grid.',
+  explore: L ? 'استكشف الدروس' : 'Explore lessons',
+  review: L ? 'مراجعة' : 'Review',
+  train: L ? 'تدريب' : 'Practice',
+  min: L ? 'د' : 'min',
+  savePost: L ? 'احفظ البوست' : 'Save post',
+  savedLabel: L ? 'محفوظ' : 'Saved',
+  saveArticle: L ? 'احفظ المقال' : 'Save article',
+  allDoneTitle: L ? 'خلصت كل الدروس 🎉' : 'All lessons complete 🎉',
+  allDoneNote: L ? 'راجع أي درس أو ابدأ من الأول لتثبيت القاعدة.' : 'Review any lesson or start again to lock it in.',
+  nextStart: L ? 'درس جديد — ابدأ من المقطع.' : 'New lesson — start with the passage.',
+  nextResume: L ? 'بدأت الدرس — ارجع للثريد والتحدي.' : 'Started — return to the thread and challenge.',
+  nextPractice: L ? 'بدأت التدريب — كمّل الأسئلة.' : 'Practice started — finish the questions.',
+};
+
+const storyOf = (postId: string) => {
+  const post = posts.find((p) => p.id === postId);
+  return post ? stories[post.story_id]?.title.en ?? '' : '';
+};
+---
+
+<Base lang={lang} title={`${copy.title} · ${site.name[lang]}`} description={copy.lead}>
+  <style is:global>
+    body > footer { display: none; }
+    body > [data-scroll-top] { display: none !important; }
+  </style>
+
+  <div class="lib-app pb-28">
+    <!-- Top bar -->
+    <header class="lib-feed-top">
+      <div class="flex items-center justify-between gap-3">
+        <a
+          href={exploreHref}
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-teal-700 dark:text-stone-400 dark:hover:bg-stone-800"
+          aria-label={copy.back}
+        >
+          <svg class="h-5 w-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0 flex-1 text-center">
+          <p class="font-display text-xl leading-none tracking-tight text-stone-900 dark:text-white">
+            cormozi<span class="text-teal-700 dark:text-teal-400">.</span>me
+          </p>
+          <p class="mt-1 text-[9px] font-black uppercase tracking-[0.28em] text-stone-400">Your learning library</p>
+        </div>
+        <span class="lib-streak" title={L ? 'ستريك الأيام' : 'Day streak'}>🔥 <span data-me-streak>0</span></span>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="lib-me-hero mt-4">
+      <div class="lib-me-avatar" aria-hidden="true">
+        <span>YOU</span>
+        <i class="lib-me-avatar-badge">✓</i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="lib-kicker">{copy.kicker}</p>
+        <h1 class="font-display mt-0.5 text-2xl leading-tight text-stone-900 dark:text-white">{copy.title}</h1>
+        <p class="mt-1 text-[12px] font-semibold leading-6 text-stone-500 dark:text-stone-400">{copy.lead}</p>
+      </div>
+    </section>
+
+    <!-- Overall progress -->
+    <section class="lib-me-card mt-3">
+      <div class="flex items-end justify-between gap-2">
+        <div>
+          <p class="lib-kicker">{copy.overall}</p>
+          <p class="mt-1 text-[13px] font-black text-stone-700 dark:text-stone-200">
+            <span data-me-done>0</span> <span class="text-stone-400">{L ? 'من' : 'of'}</span> {posts.length} {copy.lessons}
+          </p>
+        </div>
+        <span class="lib-pill lib-pill--gold"><span data-me-percent>0%</span></span>
+      </div>
+      <div class="lib-me-bar mt-3" role="progressbar" aria-label={copy.overall} aria-valuemin="0" aria-valuemax={posts.length} aria-valuenow="0" data-me-progress>
+        <div data-me-bar></div>
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <div class="lib-me-stat">
+          <span data-me-done-stat>0</span>
+          <small>{copy.done}</small>
+        </div>
+        <div class="lib-me-stat">
+          <span data-me-practice>0</span>
+          <small>{copy.practice}</small>
+        </div>
+        <div class="lib-me-stat">
+          <span data-me-saved>0</span>
+          <small>{copy.saved}</small>
+        </div>
+      </div>
+      <p class="mt-2 text-center text-[10px] font-bold text-stone-400">
+        {L ? `من أصل ${totalPractice} سؤال تدريب في المكتبة` : `out of ${totalPractice} practice questions`}
+      </p>
+    </section>
+
+    <!-- Level path -->
+    <section class="lib-me-card mt-3">
+      <div class="flex items-center justify-between gap-2">
+        <p class="lib-kicker">{copy.path}</p>
+        <span class="text-[10px] font-black text-stone-400">A1 → B2</span>
+      </div>
+      <div class="mt-3 space-y-2.5">
+        {levels.map((lv) => (
+          <div class="lib-me-level" data-me-level={lv}>
+            <span class="lib-me-level-badge">{lv}</span>
+            <div class="lib-me-level-bar"><div data-level-bar={lv}></div></div>
+            <span class="w-9 shrink-0 text-end text-[10px] font-black text-stone-400">
+              <span data-level-done={lv}>0</span>/{levelTotals[lv]}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Continue -->
+    <section
+      class="lib-me-continue mt-4"
+      data-me-continue
+      data-all-done-title={copy.allDoneTitle}
+      data-all-done-note={copy.allDoneNote}
+      data-review-label={copy.reviewCta}
+      data-next-start={copy.nextStart}
+      data-next-resume={copy.nextResume}
+      data-next-practice={copy.nextPractice}
+      data-start-cta={copy.startCta}
+      data-resume-cta={copy.resumeCta}
+      data-practice-cta={copy.practiceCta}
+      data-review-cta={copy.reviewCta}
+    >
+      <div class="lib-me-continue-cover">
+        <img data-me-continue-img src={firstPost.coverImage} alt="" loading="lazy" />
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="lib-kicker">{copy.continueKicker}</p>
+        <h2 class="font-display mt-0.5 text-lg leading-tight text-stone-900 dark:text-white" data-me-continue-title>{firstPost.title}</h2>
+        <p class="mt-0.5 text-[11px] font-bold text-stone-400">
+          <span data-me-continue-story>{firstStory?.title.en ?? ''}</span>
+          <span aria-hidden="true"> · </span>
+          <span data-me-continue-level>{firstPost.level}</span>
+          <span aria-hidden="true"> · </span>
+          <span data-me-continue-focus>{firstPost.lesson.focus}</span>
+        </p>
+        <p class="mt-1 text-[11px] font-bold text-teal-700 dark:text-teal-400" data-me-continue-status>{copy.nextStart}</p>
+      </div>
+      <a
+        href={libraryPath(lang, firstPost.slug)}
+        class="lib-cta lib-cta--primary shrink-0"
+        data-me-continue-link
+      >{copy.startCta}</a>
+    </section>
+
+    <!-- Up next -->
+    <section class="mt-4" data-me-upnext-section>
+      <div class="flex items-center justify-between px-1">
+        <p class="lib-kicker">{copy.upnext}</p>
+        <span class="lib-pill">{L ? '3 دروس' : '3 lessons'}</span>
+      </div>
+      <div class="lib-me-upnext mt-2" data-me-upnext>
+        {posts.map((post) => (
+          <a href={libraryPath(lang, post.slug)} class="lib-me-upnext-card" data-upnext-post={post.id} hidden>
+            <LibraryCover
+              variant={post.cover}
+              image={post.coverImage}
+              fit="cover"
+              class="lib-me-upnext-cover"
+              alt={`غلاف ${post.title}`}
+            />
+            <span class="lib-me-upnext-title" dir="ltr">{post.title}</span>
+            <span class="lib-me-upnext-focus">{post.level} · {post.lesson.focus}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="lib-me-tabs mt-5" role="tablist" aria-label={L ? 'أقسام مكتبتي' : 'My library sections'}>
+      <button type="button" class="lib-me-tab is-active" data-me-tab="saved" role="tab" aria-selected="true">
+        {copy.tabSaved}
+        <span class="lib-me-tabcount" data-me-count-saved>0</span>
+      </button>
+      <button type="button" class="lib-me-tab" data-me-tab="articles" role="tab" aria-selected="false">
+        {copy.tabArticles}
+        <span class="lib-me-tabcount" data-me-count-articles>0</span>
+      </button>
+      <button type="button" class="lib-me-tab" data-me-tab="done" role="tab" aria-selected="false">
+        {copy.tabDone}
+        <span class="lib-me-tabcount" data-me-count-done>0</span>
+      </button>
+    </div>
+
+    <!-- Saved posts panel -->
+    <div class="mt-3" data-me-panel="saved">
+      <div class="lib-ig-grid lib-ig-grid--inset">
+        {posts.map((post) => (
+          <article class="lib-ig-cell" data-saved-post={post.id} hidden>
+            <a href={libraryPath(lang, post.slug)} class="lib-ig-link" aria-label={post.title}>
+              <LibraryCover
+                variant={post.cover}
+                image={post.coverImage}
+                fit="cover"
+                class="lib-ig-cover"
+                alt={`غلاف ${post.title}`}
+              />
+              <span class="lib-ig-level">{post.level}</span>
+              <span class="lib-ig-overlay">
+                <span class="lib-ig-overlay-title" dir="ltr">{post.title}</span>
+                <span class="lib-ig-overlay-focus">{post.lesson.focus} · {post.lesson.minutes} {copy.min}</span>
+              </span>
+            </a>
+            <SaveButton
+              id={post.id}
+              type="post"
+              variant="overlay"
+              label={copy.savePost}
+              savedLabel={copy.savedLabel}
+            />
+          </article>
+        ))}
+      </div>
+      <div class="lib-me-empty mt-3 hidden" data-me-empty="saved">
+        <span aria-hidden="true">🔖</span>
+        <p>{copy.emptySaved}</p>
+        <a href={exploreHref} class="lib-cta lib-cta--soft">{copy.explore}</a>
+      </div>
+    </div>
+
+    <!-- Saved articles panel -->
+    <div class="mt-3 hidden" data-me-panel="articles">
+      <div class="flex flex-col gap-2">
+        {articleEntries.map(({ article, post, story }) => (
+          <div class="lib-me-row" data-saved-article={article.id} hidden>
+            <a href={libraryPath(lang, post.slug, 'articles', article.id)} class="flex min-w-0 flex-1 items-center gap-3">
+              <span class="lib-me-row-icon" aria-hidden="true">📖</span>
+              <span class="min-w-0">
+                <span class="block text-[10px] font-black uppercase tracking-[0.1em] text-stone-400">
+                  {story?.title.en ?? ''} · {article.level} · {article.read_minutes} {copy.min}
+                </span>
+                <span class="block truncate text-[13px] font-black text-stone-800 dark:text-stone-100" dir="ltr">{article.title}</span>
+              </span>
+            </a>
+            <SaveButton
+              id={article.id}
+              type="article"
+              variant="icon"
+              label={copy.saveArticle}
+              savedLabel={copy.savedLabel}
+            />
+          </div>
+        ))}
+      </div>
+      <div class="lib-me-empty mt-3 hidden" data-me-empty="articles">
+        <span aria-hidden="true">📚</span>
+        <p>{copy.emptyArticles}</p>
+        <a href={exploreHref} class="lib-cta lib-cta--soft">{copy.explore}</a>
+      </div>
+    </div>
+
+    <!-- Completed panel -->
+    <div class="mt-3 hidden" data-me-panel="done">
+      <div class="flex flex-col gap-2">
+        {posts.map((post) => {
+          const story = stories[post.story_id];
+          return (
+            <div
+              class="lib-me-row"
+              data-done-post={post.id}
+              data-post-title={post.title}
+              data-post-focus={post.lesson.focus}
+              data-post-level={post.level}
+              data-post-story={story?.title.en ?? ''}
+              data-post-href={libraryPath(lang, post.slug)}
+              data-post-practice={libraryPath(lang, post.slug, 'practice')}
+              data-post-image={post.coverImage ?? ''}
+              hidden
+            >
+              <a href={libraryPath(lang, post.slug)} class="flex min-w-0 flex-1 items-center gap-3">
+                {post.coverImage ? (
+                  <img src={post.coverImage} alt="" loading="lazy" class="lib-me-row-cover" />
+                ) : (
+                  <span class="lib-me-row-icon" aria-hidden="true">{story?.emoji ?? '📚'}</span>
+                )}
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-black uppercase tracking-[0.1em] text-stone-400">
+                    {story?.title.en ?? ''} · {post.level} · {post.lesson.minutes} {copy.min}
+                  </span>
+                  <span class="block truncate text-[13px] font-black text-stone-800 dark:text-stone-100" dir="ltr">{post.title}</span>
+                  <span class="block truncate text-[11px] font-bold text-stone-400">{post.lesson.focus}</span>
+                </span>
+              </a>
+              <span class="lib-me-row-check" aria-hidden="true">✓</span>
+              <a href={libraryPath(lang, post.slug, 'practice')} class="lib-me-row-action">{copy.train}</a>
+            </div>
+          );
+        })}
+      </div>
+      <div class="lib-me-empty mt-3 hidden" data-me-empty="done">
+        <span aria-hidden="true">✅</span>
+        <p>{copy.emptyDone}</p>
+        <a href={exploreHref} class="lib-cta lib-cta--soft">{copy.explore}</a>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-center">
+      <a href={exploreHref} class="lib-cta lib-cta--ghost">{copy.explore}</a>
+    </div>
+  </div>
+
+  <LibraryNav lang={lang} active="me" />
+  <VocabSheet />
+</Base>
+
+<script>
+  import {
+    LIB_KEYS,
+    countKeys,
+    getStreak,
+    readMap,
+  } from '../../../../../utils/library-store';
+
+  const totalPosts = document.querySelectorAll<HTMLElement>('[data-done-post]').length;
+
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector);
+  const $$ = <T extends HTMLElement = HTMLElement>(selector: string) =>
+    Array.from(document.querySelectorAll<T>(selector));
+
+  const setText = (selector: string, value: string | number) => {
+    $$(selector).forEach((el) => {
+      el.textContent = String(value);
+    });
+  };
+
+  const completed = () => readMap<boolean>(LIB_KEYS.completed);
+  const savedPosts = () => readMap<boolean>(LIB_KEYS.savedPosts);
+  const savedArticles = () => readMap<boolean>(LIB_KEYS.savedArticles);
+  const practice = () => readMap<number>(LIB_KEYS.practiceQuiz);
+  const challenges = () => readMap<number>(LIB_KEYS.challenges);
+
+  const doneRows = $$('[data-done-post]');
+  const savedPostCells = $$('[data-saved-post]');
+  const savedArticleRows = $$('[data-saved-article]');
+
+  let activeTab = 'saved';
+
+  const showTab = (tab: string) => {
+    activeTab = tab;
+    $$('[data-me-tab]').forEach((btn) => {
+      const on = btn.dataset.meTab === tab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    $$('[data-me-panel]').forEach((panel) => {
+      panel.classList.toggle('hidden', panel.dataset.mePanel !== tab);
+    });
+  };
+
+  const refreshPanels = () => {
+    const posts = savedPosts();
+    const arts = savedArticles();
+    const done = completed();
+
+    savedPostCells.forEach((cell) => {
+      cell.hidden = !posts[cell.dataset.savedPost || ''];
+    });
+    savedArticleRows.forEach((row) => {
+      row.hidden = !arts[row.dataset.savedArticle || ''];
+    });
+    doneRows.forEach((row) => {
+      row.hidden = !done[row.dataset.donePost || ''];
+    });
+
+    const savedCount = Object.keys(posts).length;
+    const articleCount = Object.keys(arts).length;
+    const doneCount = doneRows.filter((row) => done[row.dataset.donePost || '']).length;
+
+    $('[data-me-empty="saved"]')?.classList.toggle('hidden', savedCount > 0);
+    $('[data-me-empty="articles"]')?.classList.toggle('hidden', articleCount > 0);
+    $('[data-me-empty="done"]')?.classList.toggle('hidden', doneCount > 0);
+
+    setText('[data-me-count-saved]', savedCount);
+    setText('[data-me-count-articles]', articleCount);
+    setText('[data-me-count-done]', doneCount);
+
+    return { savedCount, articleCount, doneCount };
+  };
+
+  const refreshProgress = () => {
+    const done = completed();
+    const practiceMap = practice();
+    const challengeMap = challenges();
+    const savedPostMap = savedPosts();
+    const savedArticleMap = savedArticles();
+
+    const doneCount = doneRows.filter((row) => done[row.dataset.donePost || '']).length;
+    const practiceCount = countKeys(practiceMap);
+    const savedCount = Object.keys(savedPostMap).length + Object.keys(savedArticleMap).length;
+    const percent = totalPosts ? Math.round((doneCount / totalPosts) * 100) : 0;
+
+    setText('[data-me-done]', doneCount);
+    setText('[data-me-done-stat]', doneCount);
+    setText('[data-me-practice]', practiceCount);
+    setText('[data-me-saved]', savedCount);
+    setText('[data-me-percent]', `${percent}%`);
+    setText('[data-me-streak]', getStreak());
+
+    const bar = $('[data-me-bar]');
+    if (bar) bar.style.width = `${percent}%`;
+    const progress = $('[data-me-progress]');
+    if (progress) progress.setAttribute('aria-valuenow', String(doneCount));
+
+    const levels = ['A1', 'A2', 'B1', 'B2'];
+    levels.forEach((level) => {
+      const total = doneRows.filter((row) => row.dataset.postLevel === level).length;
+      const finished = doneRows.filter(
+        (row) => row.dataset.postLevel === level && done[row.dataset.donePost || ''],
+      ).length;
+      setText(`[data-level-done="${level}"]`, finished);
+      const levelBar = $(`[data-level-bar="${level}"]`);
+      if (levelBar) levelBar.style.width = `${total ? (finished / total) * 100 : 0}%`;
+    });
+
+    return { doneCount, practiceCount, challengeMap };
+  };
+
+  const refreshContinue = () => {
+    const done = completed();
+    const practiceMap = practice();
+    const challengeMap = challenges();
+
+    const remaining = doneRows.filter((row) => !done[row.dataset.donePost || '']);
+    const card = $('[data-me-continue]');
+    const link = $<HTMLAnchorElement>('[data-me-continue-link]');
+    const title = $('[data-me-continue-title]');
+    const story = $('[data-me-continue-story]');
+    const level = $('[data-me-continue-level]');
+    const focus = $('[data-me-continue-focus]');
+    const status = $('[data-me-continue-status]');
+    const image = $<HTMLImageElement>('[data-me-continue-img]');
+
+    if (!card || !link) return;
+
+    if (remaining.length === 0) {
+      if (title) title.textContent = card.dataset.allDoneTitle || '';
+      if (story) story.textContent = '';
+      if (level) level.textContent = '';
+      if (focus) focus.textContent = '';
+      if (status) status.textContent = card.dataset.allDoneNote || '';
+      link.textContent = card.dataset.reviewCta || '';
+      link.href = doneRows[0]?.dataset.postHref || link.href;
+    } else {
+      const next = remaining[0];
+      const id = next.dataset.donePost || '';
+      link.href = next.dataset.postHref || link.href;
+      if (title) title.textContent = next.dataset.postTitle || '';
+      if (story) story.textContent = next.dataset.postStory || '';
+      if (level) level.textContent = next.dataset.postLevel || '';
+      if (focus) focus.textContent = next.dataset.postFocus || '';
+      if (image && next.dataset.postImage) image.src = next.dataset.postImage;
+
+      const hasPractice = countKeys(practiceMap, id) > 0;
+      const hasQuiz = challengeMap[`${id}-lesson`] !== undefined;
+
+      if (hasPractice) {
+        link.href = next.dataset.postPractice || link.href;
+        link.textContent = card.dataset.practiceCta || '';
+        if (status) status.textContent = card.dataset.nextPractice || '';
+      } else if (hasQuiz) {
+        link.href = `${next.dataset.postHref || ''}#comments`;
+        link.textContent = card.dataset.resumeCta || '';
+        if (status) status.textContent = card.dataset.nextResume || '';
+      } else {
+        link.textContent = card.dataset.startCta || '';
+        if (status) status.textContent = card.dataset.nextStart || '';
+      }
+    }
+  };
+
+  const refreshUpNext = () => {
+    const done = completed();
+    const remaining = doneRows.filter((row) => !done[row.dataset.donePost || '']);
+    const nextIds = new Set(remaining.slice(1, 4).map((row) => row.dataset.donePost));
+    $$('[data-upnext-post]').forEach((card) => {
+      card.hidden = !nextIds.has(card.dataset.upnextPost || '');
+    });
+    const section = $('[data-me-upnext-section]');
+    if (section) section.classList.toggle('hidden', nextIds.size === 0);
+  };
+
+  const refreshAll = () => {
+    refreshProgress();
+    refreshPanels();
+    refreshContinue();
+    refreshUpNext();
+  };
+
+  // Tabs
+  $$('[data-me-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => showTab(btn.dataset.meTab || 'saved'));
+  });
+
+  // Sync when a save button toggles anywhere on the page
+  window.addEventListener('cormozi:save-changed', () => {
+    refreshProgress();
+    refreshPanels();
+  });
+
+  refreshAll();
+</script>

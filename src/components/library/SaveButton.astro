@@ -1,0 +1,77 @@
+---
+// زر حفظ بوست أو مقال — يقرأ ويكتب في localStorage ويُزامن كل نسخه في الصفحة.
+interface Props {
+  id: string;
+  type?: 'post' | 'article';
+  variant?: 'icon' | 'overlay' | 'pill';
+  label?: string;
+  savedLabel?: string;
+  class?: string;
+}
+
+const {
+  id,
+  type = 'post',
+  variant = 'icon',
+  label = 'Save',
+  savedLabel = 'Saved',
+  class: className = '',
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['lib-save', `lib-save--${variant}`, className]}
+  data-save-btn
+  data-save-type={type}
+  data-save-id={id}
+  data-label-save={label}
+  data-label-saved={savedLabel}
+  aria-pressed="false"
+  aria-label={label}
+  title={label}
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1z" />
+  </svg>
+</button>
+
+<script>
+  import { isSaved, toggleSaved, type SaveType } from '../../utils/library-store';
+
+  const paint = (btn: HTMLButtonElement) => {
+    const type = (btn.dataset.saveType || 'post') as SaveType;
+    const id = btn.dataset.saveId || '';
+    const on = isSaved(type, id);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('is-saved', on);
+    const label = on ? btn.dataset.labelSaved : btn.dataset.labelSave;
+    if (label) {
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+  };
+
+  const paintGroup = (type: string, id: string) => {
+    document
+      .querySelectorAll<HTMLButtonElement>(
+        `[data-save-btn][data-save-type="${type}"][data-save-id="${CSS.escape(id)}"]`,
+      )
+      .forEach(paint);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-save-btn]').forEach((btn) => {
+    paint(btn);
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const type = (btn.dataset.saveType || 'post') as SaveType;
+      const id = btn.dataset.saveId || '';
+      const saved = toggleSaved(type, id);
+      paintGroup(type, id);
+      window.dispatchEvent(
+        new CustomEvent('cormozi:save-changed', { detail: { type, id, saved } }),
+      );
+    });
+  });
+</script>

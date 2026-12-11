@@ -1,0 +1,12 @@
+---
+// المسار القديم /explore صار مجرد تحويل لشبكة الاستكشاف الرئيسية /library
+import { libraryPath } from '../../../../../utils/library';
+import type { Lang } from '../../../../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ar' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+return Astro.redirect(libraryPath(lang), 301);
+---

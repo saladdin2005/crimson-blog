@@ -1,0 +1,383 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import LibraryCover from '../../../../../components/library/LibraryCover.astro';
+import LessonThread from '../../../../../components/library/LessonThread.astro';
+import SaveButton from '../../../../../components/library/SaveButton.astro';
+import VocabSheet from '../../../../../components/library/VocabSheet.astro';
+import { posts } from '../../../../../data/library/posts';
+import { stories } from '../../../../../data/library/stories';
+import { articlesForPost } from '../../../../../data/library/articles';
+import { renderRich, formatCount, libraryPath } from '../../../../../utils/library';
+import { site, type Lang } from '../../../../../data/site';
+import type { Post } from '../../../../../data/library/types';
+
+export function getStaticPaths() {
+  return ['ar', 'en'].flatMap((lang) =>
+    posts.map((post) => ({ params: { lang, slug: post.slug }, props: { post } })),
+  );
+}
+
+const { post } = Astro.props as { post: Post };
+const { lang } = Astro.params as { lang: Lang };
+const L = lang === 'ar';
+const story = stories[post.story_id];
+const related = articlesForPost(post.id);
+const back = libraryPath(lang);
+const relatedHref = libraryPath(lang, post.slug, 'articles');
+const practiceHref = libraryPath(lang, post.slug, 'practice');
+
+const copy = {
+  back: L ? 'رجوع للمكتبة' : 'Back to library',
+  finished: L ? 'أكملوا هذا البوست' : 'people finished this post',
+  explore: L ? '📚 المزيد من المقاطع والأسئلة' : '📚 More passages & Q&A',
+  finish: L ? 'أنهيت البوست — علّمه كمكتمل 🎉' : 'Finished this post — mark it complete 🎉',
+  finishedDone: L ? 'أكملت هذا البوست ✓' : 'You completed this post ✓',
+  doneNote: L ? 'أحسنت! كمّل بمقطعين إضافيين وأسئلة سريعة.' : 'Nice! Keep going with two more passages and quick questions.',
+  comments: L ? 'الثريد' : 'Thread',
+  thread: L ? '💬 افتح ثريد الدرس' : '💬 Open lesson thread',
+  articles: L ? 'مقالات القصة' : 'Story articles',
+  learn: L ? 'هتتعلم في الثريد' : 'You will learn in the thread',
+  like: L ? 'إعجاب' : 'Like',
+  save: L ? 'احفظ البوست' : 'Save post',
+  saved: L ? 'محفوظ' : 'Saved',
+  storyLabel: L ? 'قصة' : 'Story',
+  lesson: L ? 'درس' : 'Lesson',
+  read: L ? 'اقرأ' : 'Read',
+  min: L ? 'د' : 'min',
+};
+---
+
+<Base lang={lang} title={`${post.title} · ${L ? 'مكتبة قرمزي' : 'Cormozi Library'}`} description={post.caption_ar}>
+  <style is:global>
+    body > footer { display: none; }
+    /* مساحة للشريط السفلي اللاصق */
+    @media (max-width: 1023px) {
+      body { padding-bottom: 4.5rem; }
+      /* زر العودة للأعلى العام يتعارض مع شريط البوست السفلي */
+      body > [data-scroll-top] { display: none !important; }
+    }
+  </style>
+
+  <div class="lib-app pb-8">
+    <!-- الشريط العلوي -->
+    <div class="mb-3 flex items-center justify-between gap-2">
+      <a href={back} class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13px] font-bold text-stone-600 transition hover:text-teal-700 dark:text-stone-300 dark:hover:text-teal-400">
+        <svg class="h-5 w-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        {copy.back}
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-bold text-stone-400" dir="ltr">{story?.title.en ?? 'Days Gone'}</span>
+        <span class="rounded-full px-2.5 py-1 text-[11px] font-black text-white" style="background:#a61830">{post.level}</span>
+      </div>
+    </div>
+
+    <article class="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <!-- رأس البوست -->
+      <div class="flex items-center justify-between gap-2 px-4 py-3">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="lib-feed-avatar h-10 w-10 ring-2" style={`--ring:${story?.accent_color ?? '#7a2e1d'}`}>
+            {story?.coverImage ? (
+              <img src={story.coverImage} alt="" loading="lazy" class="h-full w-full object-cover" />
+            ) : (
+              <span class="grid h-full w-full place-items-center">{story?.emoji ?? '📚'}</span>
+            )}
+          </span>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-black text-stone-900 dark:text-white" dir="ltr">{story?.title.en ?? 'Cormozi'}</p>
+            <p class="text-[10px] font-bold text-stone-400">{copy.storyLabel} · {post.level} · {post.lesson.minutes} {copy.min}</p>
+          </div>
+        </div>
+        <span class="rounded-full bg-stone-100 px-3 py-1 text-[10px] font-black text-stone-500 dark:bg-stone-800 dark:text-stone-400" dir="ltr">{post.hashtags[0]}</span>
+      </div>
+
+      <!-- الغلاف -->
+      <div class="relative">
+        <LibraryCover variant={post.cover} image={post.coverImage} fit={post.coverFit} class="lib-cover" alt={`غلاف ${post.title}`} />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+          <p class="text-[10px] font-black uppercase tracking-[0.3em] text-amber-300/90" dir="ltr">{story?.title.en ?? 'Story'}</p>
+          <h1 class="font-display mt-1 text-2xl leading-tight text-white" dir="ltr">{post.title}</h1>
+        </div>
+      </div>
+
+      <!-- التفاعل -->
+      <div class="px-4 pt-3">
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            class="lib-like-heart grid h-11 w-11 place-items-center rounded-full text-stone-700 transition hover:bg-stone-100 active:scale-90 dark:text-stone-200 dark:hover:bg-stone-800"
+            data-post-like={post.id}
+            data-base={post.likes}
+            aria-pressed="false"
+            aria-label={copy.like}
+          >
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </button>
+          <a href="#comments" class="grid h-11 w-11 place-items-center rounded-full text-stone-700 transition hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800" aria-label={copy.comments}>
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+          <span class="ms-auto inline-flex items-center gap-1.5 text-xs font-bold text-stone-500 dark:text-stone-400">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+            <span data-like-count>{formatCount(post.likes)}</span>
+          </span>
+          <SaveButton
+            id={post.id}
+            type="post"
+            variant="icon"
+            label={copy.save}
+            savedLabel={copy.saved}
+          />
+        </div>
+
+        <p class="mt-0.5 text-[12px] font-bold text-stone-400">
+          <span data-finished>{formatCount(post.finished)}</span> {copy.finished}
+        </p>
+
+        <!-- الكابشن -->
+        <div class="mt-2 text-[14px] leading-8 text-stone-800 dark:text-stone-200" set:html={renderRich(post.caption_ar)} />
+        <p class="mt-1 text-[12.5px] italic text-stone-400" dir="ltr" lang="en">{post.caption_en}</p>
+
+        <!-- هاشتاغات -->
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {post.hashtags.map((tag, i) => (
+            <a
+              href={`${back}?tag=${encodeURIComponent(tag)}`}
+              class="lib-tag bg-stone-100 text-stone-600 transition hover:bg-teal-100 hover:text-teal-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-teal-900/40"
+              dir="ltr"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+
+        <!-- ماذا ستتعلم -->
+        <div class="lib-learn-box mt-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="lib-learn-icon">🎯</span>
+              <span class="text-[10px] font-black uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">{copy.learn}</span>
+            </div>
+            <span class="lib-focus-chip">{post.lesson.focus}</span>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            {post.lesson.goals.map((goal) => <span class="lib-learn-chip">{goal}</span>)}
+          </div>
+        </div>
+
+        <!-- الزر الأساسي -->
+        <a
+          href={practiceHref}
+          class="mt-4 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 py-3.5 text-[15px] font-black text-white shadow-lg shadow-teal-700/20 transition hover:bg-teal-600 active:scale-[0.99]"
+        >
+          {copy.explore}
+          <svg class="h-5 w-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <a href="#comments" class="lib-cta lib-cta--soft justify-center">{copy.thread}</a>
+          {related.length > 0 ? (
+            <a href={relatedHref} class="lib-cta lib-cta--ghost justify-center">{copy.articles}</a>
+          ) : (
+            <a href={back} class="lib-cta lib-cta--ghost justify-center">{copy.back}</a>
+          )}
+        </div>
+      </div>
+    </article>
+
+    <!-- ثريد الدرس -->
+    <div class="mt-6">
+      <LessonThread
+        lesson={post.lesson}
+        postId={post.id}
+        level={post.level}
+        practiceHref={practiceHref}
+        articlesHref={related.length ? relatedHref : undefined}
+      />
+
+      <!-- إكمال البوست -->
+      <div class="mt-6 rounded-2xl border border-dashed border-teal-700/30 bg-teal-100/20 p-4 text-center dark:border-teal-500/30 dark:bg-teal-900/10">
+        <p class="text-[12px] font-bold text-stone-500 dark:text-stone-400">{copy.doneNote}</p>
+        <button
+          type="button"
+          class="finish-btn mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-5 py-3 text-sm font-black text-white transition hover:bg-stone-800 active:scale-[0.99] dark:bg-white dark:text-stone-900 dark:hover:bg-stone-100"
+          data-finish-post={post.id}
+          data-label-todo={copy.finish}
+          data-label-done={copy.finishedDone}
+          aria-pressed="false"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span data-finish-label>{copy.finish}</span>
+        </button>
+        <div class="mt-3 flex items-center justify-center gap-2">
+          {related.slice(0, 2).map((a) => (
+            <a href={libraryPath(lang, post.slug, 'articles', a.id)} class="inline-flex min-h-9 items-center rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-stone-600 shadow-sm transition hover:text-teal-700 dark:bg-stone-800 dark:text-stone-300">
+              {a.level} · {a.read_minutes} {copy.min}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط سفلي لاصق -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-white/90 px-3 pb-[calc(0.55rem+env(safe-area-inset-bottom,0px))] pt-2 backdrop-blur-xl dark:border-white/10 dark:bg-stone-950/90 lg:hidden">
+    <div class="lib-app flex items-center gap-2">
+      <button
+        type="button"
+        class="lib-like-heart grid h-11 w-11 shrink-0 place-items-center rounded-full border border-stone-200 text-stone-700 dark:border-stone-700 dark:text-stone-200"
+        data-post-like={post.id}
+        data-base={post.likes}
+        aria-pressed="false"
+        aria-label={copy.like}
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </button>
+      <a href={practiceHref} class="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-4 text-sm font-black text-white">
+        {copy.explore}
+      </a>
+      <SaveButton
+        id={post.id}
+        type="post"
+        variant="icon"
+        label={copy.save}
+        savedLabel={copy.saved}
+        class="border border-stone-200 dark:border-stone-700"
+      />
+      <button
+        type="button"
+        class="finish-btn grid h-11 w-11 shrink-0 place-items-center rounded-full border border-stone-200 text-stone-700 dark:border-stone-700 dark:text-stone-200"
+        data-finish-post={post.id}
+        data-label-todo={copy.finish}
+        data-label-done={copy.finishedDone}
+        aria-pressed="false"
+        aria-label={copy.finish}
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <VocabSheet />
+</Base>
+
+<script>
+  import { touchActivity } from '../../../../../utils/library-store';
+
+  const KEY_LIKES = 'cormozi:lib:likes';
+  const KEY_DONE = 'cormozi:lib:completed';
+
+  const read = <T,>(key: string, fallback: T): T => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const write = (key: string, value: unknown) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const likes = read<Record<string, boolean>>(KEY_LIKES, {});
+  const done = read<Record<string, boolean>>(KEY_DONE, {});
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // كل أزرار الإعجاب (في الصفحة والشريط السفلي) متزامنة
+  const likeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-post-like]'));
+  const postId = likeButtons[0]?.dataset.postLike || '';
+  const countEl = document.querySelector<HTMLElement>('[data-like-count]');
+  const baseLikes = Number(likeButtons[0]?.dataset.base || 0);
+
+  const paintLikes = () => {
+    const liked = Boolean(likes[postId]);
+    likeButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(liked));
+      btn.classList.toggle('text-teal-700', liked);
+      btn.classList.toggle('dark:text-teal-400', liked);
+      const heart = btn.querySelector('svg');
+      if (heart) {
+        heart.setAttribute('fill', liked ? 'currentColor' : 'none');
+        heart.style.color = liked ? '#a61830' : '';
+      }
+    });
+    if (countEl) {
+      const n = baseLikes + (liked ? 1 : 0);
+      countEl.textContent = n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K` : String(n);
+    }
+  };
+  paintLikes();
+
+  likeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      likes[postId] = !likes[postId];
+      write(KEY_LIKES, likes);
+      paintLikes();
+      btn.classList.remove('is-liked');
+      void btn.offsetWidth;
+      if (likes[postId]) btn.classList.add('is-liked');
+    });
+  });
+
+  // إكمال البوست + احتفال خفيف
+  const finishButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-finish-post]'));
+  const finishId = finishButtons[0]?.dataset.finishPost || postId;
+  const finishLabel = document.querySelector<HTMLElement>('[data-finish-label]');
+  const finishTodo = finishButtons[0]?.dataset.labelTodo || 'أنهيت البوست — علّمه كمكتمل 🎉';
+  const finishDone = finishButtons[0]?.dataset.labelDone || 'أكملت هذا البوست ✓';
+  const finishedCountEl = document.querySelector<HTMLElement>('[data-finished]');
+  const baseFinished = Number(finishedCountEl?.textContent?.replace(/[^\d]/g, '') || 0);
+
+  const paintFinish = () => {
+    const isDone = Boolean(done[finishId]);
+    finishButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDone));
+      btn.classList.toggle('is-done', isDone);
+    });
+    if (finishLabel) {
+      finishLabel.textContent = isDone ? finishDone : finishTodo;
+    }
+    if (finishedCountEl) {
+      const n = baseFinished + (isDone ? 1 : 0);
+      finishedCountEl.textContent = n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K` : String(n);
+    }
+  };
+  paintFinish();
+
+  const confetti = () => {
+    if (reduceMotion) return;
+    const colors = ['#a61830', '#e0a458', '#3f7d5a', '#7b6cc4', '#f6c7cf', '#ffffff'];
+    for (let i = 0; i < 42; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'lib-confetti';
+      piece.style.background = colors[i % colors.length];
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 220}px`);
+      piece.style.animationDelay = `${Math.random() * 0.5}s`;
+      piece.style.animationDuration = `${1.1 + Math.random() * 0.8}s`;
+      piece.style.width = piece.style.height = `${6 + Math.random() * 7}px`;
+      piece.style.borderRadius = Math.random() > 0.5 ? '9999px' : '2px';
+      document.body.appendChild(piece);
+      window.setTimeout(() => piece.remove(), 2400);
+    }
+  };
+
+  finishButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = !done[finishId];
+      done[finishId] = next;
+      write(KEY_DONE, done);
+      paintFinish();
+      if (next) {
+        touchActivity();
+        confetti();
+        btn.classList.remove('is-liked');
+        void btn.offsetWidth;
+        btn.classList.add('is-liked');
+      }
+    });
+  });
+</script>

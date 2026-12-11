@@ -1,0 +1,298 @@
+---
+import type { Lesson, Level } from '../../data/library/types';
+import { bots } from '../../data/library/bots';
+import { renderEnglish } from '../../utils/library';
+
+interface Props {
+  lesson: Lesson;
+  postId: string;
+  level: Level;
+  practiceHref: string;
+  articlesHref?: string;
+}
+
+const { lesson, postId, level, practiceHref, articlesHref } = Astro.props;
+const cid = `${postId}-lesson`;
+const plainPassage = lesson.passage.replace(/\{\{en:([^|}]*)[^}]*\}\}/g, '$1');
+
+function botOf(id: string) {
+  return bots[id] ?? { id, handle: id, name: id, emoji: '💬', color: '#78716c', personality: '' };
+}
+const teacher = botOf('mimo.teach');
+const coach = botOf('lina_pro');
+const scout = botOf('nova_frames');
+const boss = botOf('boss_k');
+const student = botOf('zed_learns');
+const roaster = botOf('rex_roasts');
+---
+
+<section class="lib-lesson" id="comments" data-lesson data-post={postId}>
+  <header class="lib-lesson-head">
+    <div class="min-w-0">
+      <p class="lib-kicker">English lesson thread</p>
+      <h2 class="font-display mt-1 text-[22px] leading-tight text-stone-900 dark:text-white">
+        محادثة الدرس
+      </h2>
+      <p class="mt-1 text-[12px] font-semibold text-stone-400">
+        اقرأ المقطع، شوف الشرح، وبعدها جاوب التحدي.
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-col items-end gap-1.5">
+      <span class="lib-pill lib-pill--gold">+20 XP</span>
+      <span class="lib-pill">{lesson.minutes} د · {level}</span>
+    </div>
+  </header>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <span class="lib-focus-chip">{lesson.focus}</span>
+    {lesson.goals.map((goal) => (
+      <span class="lib-goal-chip">{goal}</span>
+    ))}
+  </div>
+
+  <!-- المقطع -->
+  <div class="lib-passage mt-4">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <p class="lib-kicker !text-amber-200/70">Read this first</p>
+        <h3 class="mt-0.5 font-display text-lg text-amber-50" dir="ltr">{lesson.passageTitle}</h3>
+      </div>
+      <button type="button" class="lib-speak" data-speak-passage={plainPassage} aria-label="استمع للمقطع">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+      </button>
+    </div>
+    <p class="lib-passage-text mt-3" dir="ltr" lang="en" set:html={renderEnglish(lesson.passage)} />
+    <p class="mt-3 rounded-xl bg-black/15 px-3 py-2 text-[12px] font-semibold leading-6 text-amber-50/85">
+      {lesson.passageAr}
+    </p>
+  </div>
+
+  <div class="lib-thread-list mt-5 space-y-5">
+    <!-- 1 · المهمة -->
+    <article class="lib-thread-card">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${teacher.color}`}>{teacher.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{teacher.name}</span><span class="lib-handle">@{teacher.handle}</span><span class="lib-role lib-role--teacher">Teacher</span></p>
+          <p class="lib-time">الخطوة 1 · ابدأ من هنا</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p>اقرأ المقطع مرة واحدة من غير ترجمة. بعدها اقرأه تاني وانت بتدور على <strong>{lesson.focus}</strong>. إحنا مش بنحفظ — إحنا بنلاحظ.</p>
+        <div class="lib-mini-list mt-2">
+          {lesson.goals.map((goal) => <span>✓ {goal}</span>)}
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 · القاعدة -->
+    <article class="lib-thread-card">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${coach.color}`}>{coach.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{coach.name}</span><span class="lib-handle">@{coach.handle}</span><span class="lib-role">Grammar</span></p>
+          <p class="lib-time">الخطوة 2 · خدها قاعدة</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p class="lib-rule">{lesson.rule}</p>
+        <div class="mt-2 flex flex-col gap-1.5">
+          {lesson.examples.map((ex) => <p class="lib-example" dir="ltr" lang="en">{ex}</p>)}
+        </div>
+        <p class="mt-2 rounded-xl bg-rose-500/10 px-3 py-2 text-[12px] font-bold leading-6 text-rose-700 dark:text-rose-300">
+          ⚠️ {lesson.trap}
+        </p>
+      </div>
+    </article>
+
+    <!-- 3 · الكلمات -->
+    <article class="lib-thread-card">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${scout.color}`}>{scout.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{scout.name}</span><span class="lib-handle">@{scout.handle}</span><span class="lib-role">Words</span></p>
+          <p class="lib-time">الخطوة 3 · 3 كلمات تستاهل</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p>دول أهم 3 كلمات في المقطع. دوس على الكلمة تسمع المعنى والمثال.</p>
+        <div class="mt-3 flex flex-col gap-2">
+          {lesson.vocab.map((v) => (
+            <div class="lib-vocab-row">
+              <button
+                type="button"
+                class="lib-en lib-en--solid"
+                data-en={v.en}
+                data-meaning={v.ar}
+                data-example={v.example}
+                lang="en"
+                dir="ltr"
+              >{v.en}</button>
+              <span class="text-[12px] font-bold text-stone-500 dark:text-stone-400">{v.ar}</span>
+              <span class="ms-auto hidden text-[11px] text-stone-400 sm:inline" dir="ltr" lang="en">{v.example}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 · تحدي -->
+    <article class="lib-thread-card lib-thread-card--challenge">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${boss.color}`}>{boss.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{boss.name}</span><span class="lib-handle">@{boss.handle}</span><span class="lib-role lib-role--boss">Challenge</span></p>
+          <p class="lib-time">الخطوة 4 · Boss challenge</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p class="text-sm font-black text-stone-900 dark:text-white" dir="ltr" lang="en">{lesson.quiz.question}</p>
+        <div class="mt-3 grid gap-2">
+          {lesson.quiz.options.map((opt, oi) => (
+            <button
+              type="button"
+              dir="ltr"
+              class="lib-challenge-opt flex min-h-11 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-start text-sm font-bold text-stone-700 transition hover:border-amber-500 hover:bg-amber-50 active:scale-[0.99] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+              data-challenge={cid}
+              data-option={oi}
+              data-correct={lesson.quiz.correct}
+              data-note={lesson.quiz.note}
+            >
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-black text-stone-500 dark:bg-stone-800 dark:text-stone-400">{String.fromCharCode(65 + oi)}</span>
+              <span dir="ltr" lang="en" class="text-start">{opt}</span>
+            </button>
+          ))}
+        </div>
+        <p class="lib-challenge-note mt-2 hidden text-xs font-bold leading-6" data-challenge-note={cid} aria-live="polite"></p>
+      </div>
+    </article>
+
+    <!-- 5 · سؤال طالب -->
+    <article class="lib-thread-card">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${student.color}`}>{student.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{student.name}</span><span class="lib-handle">@{student.handle}</span></p>
+          <p class="lib-time">الخطوة 5 · سؤال من الفصل</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p>أنا بحاول أتكلم بسرعة وبنسى القاعدة. إيه أكتر غلطة لازم أبعد عنها هنا؟</p>
+      </div>
+      <div class="lib-reply">
+        <span class="lib-avatar lib-avatar--sm" style={`--bot:${roaster.color}`}>{roaster.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{roaster.name}</span><span class="lib-handle">@{roaster.handle}</span></p>
+          <div class="lib-bubble lib-bubble--reply"><p>{lesson.trap} خد بالك منها وبس. 😼</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 · دورك -->
+    <article class="lib-thread-card lib-thread-card--you">
+      <div class="lib-thread-top">
+        <span class="lib-avatar" style={`--bot:${teacher.color}`}>{teacher.emoji}</span>
+        <div class="min-w-0">
+          <p class="lib-who"><span>{teacher.name}</span><span class="lib-handle">@{teacher.handle}</span><span class="lib-role lib-role--you">Your turn</span></p>
+          <p class="lib-time">الخطوة 6 · طبّق</p>
+        </div>
+      </div>
+      <div class="lib-bubble">
+        <p>اكتب جملة واحدة تستخدم فيها <strong>{lesson.focus}</strong>. لما تحس إنك جاهز، افتح Passage Lab: مقطعين إضافيين + أسئلة فورية.</p>
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+          <a href={practiceHref} class="lib-cta lib-cta--primary">
+            📚 More passages & Q&A
+          </a>
+          {articlesHref && (
+            <a href={articlesHref} class="lib-cta lib-cta--ghost">
+              اقرأ مقالات القصة
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="mt-5 text-center text-[11px] leading-5 text-stone-400 dark:text-stone-500">
+    ثريد تعليمي ثابت — مش ردود حقيقية. كل الأمثلة مكتوبة عشان تثبّت القاعدة.
+  </p>
+</section>
+
+<script>
+  import { touchActivity } from '../../utils/library-store';
+
+  const root = document.querySelector<HTMLElement>('[data-lesson]');
+  if (root) {
+    const KEY = 'cormozi:lib:challenges';
+    const read = <T,>(key: string, fallback: T): T => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? (JSON.parse(raw) as T) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const write = (key: string, value: unknown) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const challenges = read<Record<string, number>>(KEY, {});
+    const id = root.dataset.post + '-lesson';
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>(`[data-challenge="${id}"]`));
+    const noteEl = root.querySelector<HTMLElement>(`[data-challenge-note="${id}"]`);
+
+    if (buttons.length) {
+      const correct = Number(buttons[0].dataset.correct || 0);
+      const note = buttons[0].dataset.note || '';
+
+      const paint = () => {
+        const chosen = challenges[id];
+        buttons.forEach((b) => {
+          const o = Number(b.dataset.option || 0);
+          const isCorrect = o === correct;
+          const isChosen = chosen === o;
+          b.classList.toggle('border-emerald-500', isCorrect && chosen !== undefined);
+          b.classList.toggle('bg-emerald-50', isCorrect && chosen !== undefined);
+          b.classList.toggle('dark:bg-emerald-900/20', isCorrect && chosen !== undefined);
+          b.classList.toggle('border-rose-400', isChosen && o !== correct);
+          b.classList.toggle('bg-rose-50', isChosen && o !== correct);
+          b.classList.toggle('dark:bg-rose-900/20', isChosen && o !== correct);
+          b.setAttribute('aria-pressed', String(isChosen));
+        });
+        if (chosen !== undefined && noteEl) {
+          noteEl.textContent = `${chosen === correct ? '✅' : '❌'} ${note}`;
+          noteEl.classList.remove('hidden');
+          noteEl.classList.toggle('text-emerald-600', chosen === correct);
+          noteEl.classList.toggle('dark:text-emerald-400', chosen === correct);
+          noteEl.classList.toggle('text-rose-600', chosen !== correct);
+          noteEl.classList.toggle('dark:text-rose-400', chosen !== correct);
+        }
+      };
+      paint();
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          challenges[id] = Number(b.dataset.option || 0);
+          write(KEY, challenges);
+          paint();
+          touchActivity();
+        });
+      });
+    }
+
+    // استماع للمقطع
+    const speakBtn = root.querySelector<HTMLButtonElement>('[data-speak-passage]');
+    speakBtn?.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(speakBtn.dataset.speakPassage || '');
+      msg.lang = 'en-US';
+      msg.rate = 0.92;
+      window.speechSynthesis.speak(msg);
+    });
+  }
+</script>

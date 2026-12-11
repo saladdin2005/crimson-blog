@@ -1,0 +1,282 @@
+---
+import type { Comment } from '../../data/library/types';
+import { bots } from '../../data/library/bots';
+import { renderRich, formatCount, flattenComments } from '../../utils/library';
+
+interface Props {
+  comments: Comment[];
+  postId: string;
+}
+
+const { comments, postId } = Astro.props;
+const visibleAtStart = 4;
+
+function botOf(id: string) {
+  return bots[id] ?? { id, handle: id, name: id, emoji: '💬', color: '#78716c', personality: '' };
+}
+const threads = comments.length;
+const totalComments = flattenComments(comments).length;
+const hiddenThreads = Math.max(0, threads - visibleAtStart);
+---
+
+<div class="lib-comments" data-comments data-post={postId}>
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <h2 class="font-display text-xl text-stone-900 dark:text-white">
+      التعليقات <span class="text-sm font-bold text-stone-400">({totalComments})</span>
+    </h2>
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-[11px] font-bold text-stone-500 dark:bg-stone-800 dark:text-stone-400">
+      <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-teal-600" aria-hidden="true"></span>
+      محادثة حيّة
+    </span>
+  </div>
+
+  <div class="space-y-5" data-comment-list>
+    {comments.map((c, i) => {
+      const bot = botOf(c.bot_id);
+      const cid = `${postId}-${c.id}`;
+      return (
+        <div class:list={['lib-thread', i >= visibleAtStart && 'is-hidden']} data-thread data-index={i}>
+          <article class="flex items-start gap-3" aria-label={`تعليق ${bot.name}`}>
+            <span
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-base ring-2"
+              style={`background:${bot.color}22;border-color:${bot.color};--tw-ring-color:${bot.color}55`}
+              aria-hidden="true"
+            >{bot.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span class="text-[13px] font-black text-stone-900 dark:text-white">{bot.name}</span>
+                <span class="text-[11px] font-semibold text-stone-400" dir="ltr">@{bot.handle}</span>
+                <span class="text-[11px] text-stone-400">· {c.time_label}</span>
+              </p>
+              <div class="mt-1 text-[13.5px] leading-7 text-stone-700 dark:text-stone-300" set:html={renderRich(c.text)} />
+
+              {c.challenge && (
+                <div class="mt-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-3.5 dark:border-amber-500/30">
+                  <p class="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">تحدي Boss_K ⚡</p>
+                  <p class="mt-1 text-sm font-bold leading-6 text-stone-800 dark:text-stone-100">{c.challenge.question}</p>
+                  <div class="mt-2.5 flex flex-col gap-2">
+                    {c.challenge.options.map((opt, oi) => (
+                      <button
+                        type="button"
+                        class="lib-challenge-opt flex min-h-11 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-start text-sm font-bold text-stone-700 transition hover:border-amber-500 hover:bg-amber-50 active:scale-[0.99] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+                        data-challenge={cid}
+                        data-option={oi}
+                        data-correct={c.challenge.correct}
+                        data-note={c.challenge.note}
+                      >
+                        <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-black text-stone-500 dark:bg-stone-800 dark:text-stone-400">{String.fromCharCode(97 + oi)}</span>
+                        <span dir="ltr" lang="en" class="text-start">{opt}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p class="lib-challenge-note mt-2 hidden text-xs font-bold leading-6" data-challenge-note={cid} aria-live="polite"></p>
+                </div>
+              )}
+
+              <div class="mt-1.5 flex items-center gap-4 text-[11px] font-bold text-stone-400 dark:text-stone-500">
+                <button
+                  type="button"
+                  class="lib-comment-like inline-flex min-h-8 items-center gap-1 transition hover:text-teal-700 dark:hover:text-teal-400"
+                  data-comment-like={cid}
+                  data-base={c.likes}
+                  aria-pressed="false"
+                  aria-label={`إعجاب بتعليق ${bot.name}`}
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                  <span data-comment-like-count>{formatCount(c.likes)}</span>
+                </button>
+                <span>رد</span>
+              </div>
+            </div>
+          </article>
+
+          {c.replies && c.replies.length > 0 && (
+            <div class="lib-reply mt-3.5 space-y-3.5 border-s-2 border-stone-100 ps-3 dark:border-stone-800">
+              {c.replies.map((r) => {
+                const rbot = botOf(r.bot_id);
+                const rid = `${postId}-${r.id}`;
+                return (
+                  <article class="flex items-start gap-2.5" aria-label={`رد ${rbot.name}`}>
+                    <span
+                      class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs ring-2"
+                      style={`background:${rbot.color}22;border-color:${rbot.color};--tw-ring-color:${rbot.color}55`}
+                      aria-hidden="true"
+                    >{rbot.emoji}</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span class="text-[12px] font-black text-stone-900 dark:text-white">{rbot.name}</span>
+                        <span class="text-[10px] font-semibold text-stone-400" dir="ltr">@{rbot.handle}</span>
+                        <span class="text-[10px] text-stone-400">· {r.time_label}</span>
+                      </p>
+                      <div class="mt-0.5 text-[13px] leading-7 text-stone-700 dark:text-stone-300" set:html={renderRich(r.text)} />
+                      <div class="mt-1 flex items-center gap-3 text-[10.5px] font-bold text-stone-400 dark:text-stone-500">
+                        <button
+                          type="button"
+                          class="lib-comment-like inline-flex min-h-8 items-center gap-1 transition hover:text-teal-700 dark:hover:text-teal-400"
+                          data-comment-like={rid}
+                          data-base={r.likes}
+                          aria-pressed="false"
+                          aria-label={`إعجاب برد ${rbot.name}`}
+                        >
+                          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                          <span data-comment-like-count>{formatCount(r.likes)}</span>
+                        </button>
+                        <span>رد</span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  {hiddenThreads > 0 && (
+    <div class="mt-5">
+      <button
+        type="button"
+        data-load-comments
+        class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2.5 text-sm font-bold text-stone-600 transition hover:border-teal-600 hover:text-teal-700 active:scale-[0.99] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:text-teal-400"
+      >
+        <span data-load-label>اعرض المزيد من التعليقات ({hiddenThreads})</span>
+        <span class="lib-typing hidden text-stone-400" data-typing aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  )}
+
+  <p class="mt-4 text-center text-[11px] leading-5 text-stone-400 dark:text-stone-500">
+    الشخصيات والحوارات مكتوبة مسبقاً — محادثة تعليمية من وحي قصص الألعاب.
+  </p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-comments]');
+  if (root) {
+    const postId = root.dataset.post || 'lib';
+    const KEY_COMMENT_LIKES = 'cormozi:lib:commentLikes';
+    const KEY_CHALLENGES = 'cormozi:lib:challenges';
+
+    const read = <T,>(key: string, fallback: T): T => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? (JSON.parse(raw) as T) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const write = (key: string, value: unknown) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const likes = read<Record<string, boolean>>(KEY_COMMENT_LIKES, {});
+    const challenges = read<Record<string, number>>(KEY_CHALLENGES, {});
+
+    // استعادة حالات الإعجاب
+    root.querySelectorAll<HTMLButtonElement>('[data-comment-like]').forEach((btn) => {
+      const id = btn.dataset.commentLike || '';
+      const base = Number(btn.dataset.base || 0);
+      const countEl = btn.querySelector<HTMLElement>('[data-comment-like-count]');
+      const set = (liked: boolean) => {
+        btn.setAttribute('aria-pressed', String(liked));
+        btn.classList.toggle('text-teal-700', liked);
+        btn.classList.toggle('dark:text-teal-400', liked);
+        const svg = btn.querySelector('svg');
+        if (svg) svg.setAttribute('fill', liked ? 'currentColor' : 'none');
+        if (countEl) {
+          const n = base + (liked ? 1 : 0);
+          countEl.textContent = n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K` : String(n);
+        }
+      };
+      set(Boolean(likes[id]));
+      btn.addEventListener('click', () => {
+        likes[id] = !likes[id];
+        write(KEY_COMMENT_LIKES, likes);
+        set(Boolean(likes[id]));
+      });
+    });
+
+    // تحديات Boss_K — نجمّع الأزرار حسب معرّف التحدي
+    const challengeIds = Array.from(
+      new Set(
+        Array.from(root.querySelectorAll<HTMLButtonElement>('[data-challenge]')).map(
+          (b) => b.dataset.challenge || '',
+        ),
+      ),
+    );
+
+    challengeIds.forEach((id) => {
+      const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>(`[data-challenge="${id}"]`));
+      if (!buttons.length) return;
+      const correct = Number(buttons[0].dataset.correct || 0);
+      const note = buttons[0].dataset.note || '';
+      const noteEl = root.querySelector<HTMLElement>(`[data-challenge-note="${id}"]`);
+
+      const paint = () => {
+        const chosen = challenges[id];
+        buttons.forEach((b) => {
+          const o = Number(b.dataset.option || 0);
+          const isCorrect = o === correct;
+          const isChosen = chosen === o;
+          b.classList.toggle('border-emerald-500', isCorrect && chosen !== undefined);
+          b.classList.toggle('bg-emerald-50', isCorrect && chosen !== undefined);
+          b.classList.toggle('dark:bg-emerald-900/20', isCorrect && chosen !== undefined);
+          b.classList.toggle('border-rose-400', isChosen && o !== correct);
+          b.classList.toggle('bg-rose-50', isChosen && o !== correct);
+          b.classList.toggle('dark:bg-rose-900/20', isChosen && o !== correct);
+          b.setAttribute('aria-pressed', String(isChosen));
+        });
+        if (chosen !== undefined && noteEl) {
+          noteEl.textContent = `${chosen === correct ? '✅' : '❌'} ${note}`;
+          noteEl.classList.remove('hidden');
+          noteEl.classList.toggle('text-emerald-600', chosen === correct);
+          noteEl.classList.toggle('dark:text-emerald-400', chosen === correct);
+          noteEl.classList.toggle('text-rose-600', chosen !== correct);
+          noteEl.classList.toggle('dark:text-rose-400', chosen !== correct);
+        }
+      };
+      paint();
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          challenges[id] = Number(b.dataset.option || 0);
+          write(KEY_CHALLENGES, challenges);
+          paint();
+        });
+      });
+    });
+
+    // الكشف التدريجي عن التعليقات
+    const loadBtn = root.querySelector<HTMLButtonElement>('[data-load-comments]');
+    const typing = root.querySelector<HTMLElement>('[data-typing]');
+    const label = root.querySelector<HTMLElement>('[data-load-label]');
+    let revealing = false;
+
+    loadBtn?.addEventListener('click', () => {
+      if (revealing) return;
+      revealing = true;
+      typing?.classList.remove('hidden');
+      loadBtn.setAttribute('aria-busy', 'true');
+
+      window.setTimeout(() => {
+        typing?.classList.add('hidden');
+        loadBtn.removeAttribute('aria-busy');
+        const hidden = Array.from(root.querySelectorAll<HTMLElement>('[data-thread].is-hidden'));
+        hidden.slice(0, 2).forEach((el) => el.classList.remove('is-hidden'));
+        const remaining = root.querySelectorAll<HTMLElement>('[data-thread].is-hidden').length;
+        if (remaining === 0) {
+          loadBtn.remove();
+        } else if (label) {
+          label.textContent = `اعرض المزيد من التعليقات (${remaining})`;
+        }
+        revealing = false;
+      }, 650);
+    });
+  }
+</script>

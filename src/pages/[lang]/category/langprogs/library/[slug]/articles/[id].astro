@@ -1,0 +1,483 @@
+---
+import Base from '../../../../../../../layouts/Base.astro';
+import SaveButton from '../../../../../../../components/library/SaveButton.astro';
+import VocabSheet from '../../../../../../../components/library/VocabSheet.astro';
+import { posts } from '../../../../../../../data/library/posts';
+import { stories } from '../../../../../../../data/library/stories';
+import { articlesForPost } from '../../../../../../../data/library/articles';
+import { renderRich, libraryPath } from '../../../../../../../utils/library';
+import { site, type Lang } from '../../../../../../../data/site';
+import type { Article, Post } from '../../../../../../../data/library/types';
+
+export function getStaticPaths() {
+  return ['ar', 'en'].flatMap((lang) =>
+    posts.flatMap((post) =>
+      articlesForPost(post.id).map((article) => ({
+        params: { lang, slug: post.slug, id: article.id },
+        props: { post, article },
+      })),
+    ),
+  );
+}
+
+const { post, article } = Astro.props as { post: Post; article: Article };
+const { lang } = Astro.params as { lang: Lang };
+const L = lang === 'ar';
+const story = stories[post.story_id];
+const siblings = articlesForPost(post.id);
+const idx = siblings.findIndex((a) => a.id === article.id);
+const prev = idx > 0 ? siblings[idx - 1] : null;
+const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
+const listHref = libraryPath(lang, post.slug, 'articles');
+
+const copy = {
+  back: L ? 'فصول القصة' : 'Story chapters',
+  chapter: L ? 'فصل' : 'Chapter',
+  takeaway: L ? 'خدها معك' : 'Take it with you',
+  quizTitle: L ? 'تحقق سريع' : 'Quick check',
+  quizLead: L ? 'ثلاثة أسئلة فقط — جاوب وشوف النتيجة فوراً.' : 'Three questions only — instant feedback.',
+  next: L ? 'الفصل التالي' : 'Next chapter',
+  prev: L ? 'الفصل السابق' : 'Previous chapter',
+  settings: L ? 'إعدادات القراءة' : 'Reading settings',
+  size: L ? 'حجم الخط' : 'Font size',
+  theme: L ? 'لون الخلفية' : 'Background',
+  spacing: L ? 'تباعد الأسطر' : 'Line spacing',
+  close: L ? 'تم' : 'Done',
+  themes: [
+    { id: 'brown', label: L ? 'بنّي' : 'Brown' },
+    { id: 'sepia', label: L ? 'دافئ' : 'Sepia' },
+    { id: 'dark', label: L ? 'ليلي' : 'Dark' },
+  ],
+  spacings: [
+    { id: 'compact', label: L ? 'مضغوط' : 'Compact' },
+    { id: 'normal', label: L ? 'مريح' : 'Normal' },
+    { id: 'wide', label: L ? 'واسع' : 'Wide' },
+  ],
+  min: L ? 'دقائق قراءة' : 'min read',
+  storyLabel: L ? 'قصة' : 'Story',
+  save: L ? 'احفظ المقال' : 'Save article',
+  saved: L ? 'محفوظ' : 'Saved',
+};
+---
+
+<Base lang={lang} title={`${article.title} · ${L ? 'مكتبة قرمزي' : 'Cormozi Library'}`} description={article.hashtags.join(' · ')}>
+  <style is:global>
+    body > footer { display: none; }
+  </style>
+
+  <!-- شريط تقدّم القراءة -->
+  <div class="fixed inset-x-0 top-[calc(4.3rem+env(safe-area-inset-top,0px))] z-40 h-1 bg-black/5 lg:top-0">
+    <div class="h-full w-0 bg-gradient-to-r from-[#e0a458] to-[#a61830] transition-[width] duration-100" data-lib-progress-bar></div>
+  </div>
+
+  <div class="lib-app pb-10 pt-2">
+    <!-- شريط علوي -->
+    <div class="flex items-center justify-between gap-2">
+      <a href={listHref} class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13px] font-bold text-stone-600 transition hover:text-teal-700 dark:text-stone-300 dark:hover:text-teal-400">
+        <svg class="h-5 w-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        {copy.back}
+      </a>
+      <div class="flex items-center gap-1.5">
+        <SaveButton
+          id={article.id}
+          type="article"
+          variant="icon"
+          label={copy.save}
+          savedLabel={copy.saved}
+          class="border border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-900"
+        />
+        <button
+          type="button"
+          data-reader-open
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-2 text-[12px] font-bold text-stone-600 transition hover:text-teal-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
+          aria-label={copy.settings}
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          {copy.settings}
+        </button>
+      </div>
+    </div>
+
+    <!-- القارئ -->
+    <article
+      class="lib-reader mt-3 overflow-hidden shadow-xl shadow-[#2a1a14]/20"
+      data-reader
+      data-reader-theme="brown"
+    >
+      <div class="px-5 pb-7 pt-6 sm:px-7">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-[10px] font-black uppercase tracking-[0.25em] opacity-70" dir="ltr">
+            {story?.title.en} · {copy.chapter} {idx + 1}
+          </span>
+          <span class="rounded-full px-2.5 py-1 text-[10px] font-black text-white" style="background:#a61830">{article.level}</span>
+        </div>
+
+        <header class="mt-5 text-center">
+          <h1 class="font-display text-[1.7rem] font-black leading-tight" dir="ltr">{article.title}</h1>
+          <div class="mx-auto mt-3 h-px w-16 opacity-30" style="background:currentColor" aria-hidden="true"></div>
+          <p class="mt-2 text-[11px] font-bold opacity-60" dir="ltr">{article.hashtags.map((h) => `#${h}`).join('  ')} · {article.read_minutes} {copy.min}</p>
+        </header>
+
+        <div class="lib-reader-body mt-5" dir="rtl" lang="ar">
+          {article.body.map((block) => {
+            if (block.type === 'h2') return <h2 set:html={renderRich(block.text)} />;
+            if (block.type === 'quote') return <blockquote set:html={renderRich(block.text)} />;
+            return <p set:html={renderRich(block.text)} />;
+          })}
+        </div>
+
+        <!-- خدها معك -->
+        <section class="mt-8 rounded-2xl p-4" style="background:color-mix(in srgb, currentColor 8%, transparent);border:1px solid color-mix(in srgb, currentColor 18%, transparent)">
+          <h2 class="flex items-center gap-2 text-sm font-black" style="color:inherit">
+            <span class="grid h-7 w-7 place-items-center rounded-full" style="background:color-mix(in srgb, currentColor 14%, transparent)">🎒</span>
+            {copy.takeaway}
+          </h2>
+          <ul class="mt-3 space-y-2">
+            {article.takeaway.map((item) => (
+              <li class="flex items-start gap-2 text-[13px] font-semibold leading-7">
+                <span class="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full" style="background:currentColor" aria-hidden="true"></span>
+                <span set:html={renderRich(item)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- اختبار سريع -->
+        <section class="mt-5 rounded-2xl p-4" style="background:color-mix(in srgb, currentColor 6%, transparent);border:1px solid color-mix(in srgb, currentColor 16%, transparent)">
+          <h2 class="text-sm font-black" style="color:inherit">{copy.quizTitle}</h2>
+          <p class="mt-0.5 text-[11px] font-semibold opacity-60">{copy.quizLead}</p>
+
+          <div class="mt-4 space-y-4">
+            {article.quiz.map((q, qi) => {
+              const qid = `${article.id}-q${qi}`;
+              return (
+                <div data-reader-quiz={qid}>
+                  <p class="text-[13px] font-bold leading-6" dir="ltr">{qi + 1}. {q.question}</p>
+                  <div class="mt-2 flex flex-col gap-1.5">
+                    {q.options.map((opt, oi) => (
+                      <button
+                        type="button"
+                        class="lib-reader-quiz-opt flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition active:scale-[0.99]"
+                        style="border:1px solid color-mix(in srgb, currentColor 20%, transparent);background:color-mix(in srgb, currentColor 4%, transparent)"
+                        data-quiz-opt={qid}
+                        data-option={oi}
+                        data-correct={q.correct}
+                        data-note={q.note}
+                      >
+                        <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-black" style="background:color-mix(in srgb, currentColor 12%, transparent)">{String.fromCharCode(97 + oi)}</span>
+                        <span dir="ltr" lang="en" class="text-start">{opt}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p class="mt-1.5 hidden text-[11px] font-bold leading-6" data-quiz-note={qid} aria-live="polite"></p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- التنقل بين الفصول -->
+    <div class="mt-4 flex gap-2">
+      {prev && (
+        <a href={libraryPath(lang, post.slug, 'articles', prev.id)} class="flex min-h-12 flex-1 items-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 py-2 text-start dark:border-stone-700 dark:bg-stone-900">
+          <svg class="h-4 w-4 shrink-0 text-stone-400 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span class="min-w-0">
+            <span class="block text-[10px] font-bold text-stone-400">{copy.prev}</span>
+            <span class="block truncate text-[12px] font-black text-stone-700 dark:text-stone-200" dir="ltr">{prev.title}</span>
+          </span>
+        </a>
+      )}
+      {next && (
+        <a href={libraryPath(lang, post.slug, 'articles', next.id)} class="flex min-h-12 flex-1 items-center justify-end gap-2 rounded-2xl border border-stone-200 bg-white px-3 py-2 text-end dark:border-stone-700 dark:bg-stone-900">
+          <span class="min-w-0">
+            <span class="block text-[10px] font-bold text-stone-400">{copy.next}</span>
+            <span class="block truncate text-[12px] font-black text-stone-700 dark:text-stone-200" dir="ltr">{next.title}</span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-stone-400 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      )}
+    </div>
+
+    <a href={listHref} class="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-stone-200 bg-white px-4 py-2.5 text-sm font-bold text-stone-600 transition hover:text-teal-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300">
+      {copy.back}
+    </a>
+  </div>
+
+  <!-- ورقة إعدادات القراءة -->
+  <div class="lib-sheet-backdrop" data-reader-backdrop></div>
+  <div
+    class="lib-sheet border border-stone-200 bg-white shadow-2xl dark:border-stone-700 dark:bg-stone-900"
+    data-reader-sheet
+    role="dialog"
+    aria-modal="true"
+    aria-label={copy.settings}
+    aria-hidden="true"
+  >
+    <div class="mx-auto mt-2.5 h-1.5 w-12 rounded-full bg-stone-300 dark:bg-stone-600" aria-hidden="true"></div>
+    <div class="px-5 pb-3 pt-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl text-stone-900 dark:text-white">{copy.settings}</h2>
+        <button type="button" data-reader-close class="inline-flex min-h-10 items-center rounded-full bg-stone-900 px-4 text-xs font-black text-white dark:bg-white dark:text-stone-900">{copy.close}</button>
+      </div>
+
+      <!-- حجم الخط -->
+      <div class="mt-5">
+        <p class="text-[11px] font-black uppercase tracking-wider text-stone-400">{copy.size}</p>
+        <div class="mt-2 flex items-center gap-3">
+          <button type="button" data-reader-size="-1" class="grid h-11 w-11 place-items-center rounded-full border border-stone-200 text-lg font-black text-stone-600 transition hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800" aria-label="تصغير الخط">−</button>
+          <div class="flex-1 text-center">
+            <span class="font-display text-2xl font-black text-stone-900 dark:text-white" data-reader-size-value>17</span>
+            <span class="text-xs font-bold text-stone-400">px</span>
+          </div>
+          <button type="button" data-reader-size="1" class="grid h-11 w-11 place-items-center rounded-full border border-stone-200 text-lg font-black text-stone-600 transition hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800" aria-label="تكبير الخط">+</button>
+        </div>
+      </div>
+
+      <!-- الخلفية -->
+      <div class="mt-5">
+        <p class="text-[11px] font-black uppercase tracking-wider text-stone-400">{copy.theme}</p>
+        <div class="mt-2 grid grid-cols-3 gap-2">
+          {copy.themes.map((theme) => (
+            <button
+              type="button"
+              data-reader-theme-btn={theme.id}
+              class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-stone-200 p-2 text-[11px] font-bold text-stone-500 transition dark:border-stone-700"
+              aria-pressed="false"
+            >
+              <span
+                class="h-6 w-full rounded-lg"
+                style={
+                  theme.id === 'brown'
+                    ? 'background:#2a1a14'
+                    : theme.id === 'sepia'
+                      ? 'background:#f4e7d3'
+                      : 'background:#141414'
+                }
+                aria-hidden="true"
+              ></span>
+              {theme.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- تباعد الأسطر -->
+      <div class="mt-5">
+        <p class="text-[11px] font-black uppercase tracking-wider text-stone-400">{copy.spacing}</p>
+        <div class="mt-2 grid grid-cols-3 gap-2">
+          {copy.spacings.map((sp) => (
+            <button
+              type="button"
+              data-reader-spacing={sp.id}
+              class="min-h-11 rounded-xl border border-stone-200 text-[12px] font-bold text-stone-600 transition hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
+              aria-pressed="false"
+            >
+              {sp.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="mt-4 text-center text-[11px] font-semibold text-stone-400 dark:text-stone-500">تُحفظ إعداداتك في هذا الجهاز تلقائياً.</p>
+    </div>
+  </div>
+
+  <VocabSheet />
+</Base>
+
+<script>
+  import { touchActivity } from '../../../../../../../utils/library-store';
+
+  touchActivity();
+
+  // ===== شريط تقدّم القراءة =====
+  const bar = document.querySelector<HTMLElement>('[data-lib-progress-bar]');
+  const reader = document.querySelector<HTMLElement>('[data-reader]');
+  let ticking = false;
+
+  const updateProgress = () => {
+    ticking = false;
+    if (!bar || !reader) return;
+    const rect = reader.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+    bar.style.width = `${p * 100}%`;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // ===== إعدادات القارئ =====
+  const KEY_READER = 'cormozi:lib:reader';
+  type ReaderSettings = { theme: string; size: number; spacing: string };
+  const defaults: ReaderSettings = { theme: 'brown', size: 17, spacing: 'normal' };
+  const spacingMap: Record<string, string> = { compact: '1.7', normal: '2', wide: '2.3' };
+
+  const load = (): ReaderSettings => {
+    try {
+      const raw = localStorage.getItem(KEY_READER);
+      return raw ? { ...defaults, ...(JSON.parse(raw) as Partial<ReaderSettings>) } : defaults;
+    } catch {
+      return defaults;
+    }
+  };
+  const save = (s: ReaderSettings) => {
+    try {
+      localStorage.setItem(KEY_READER, JSON.stringify(s));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  let settings = load();
+
+  const apply = () => {
+    if (!reader) return;
+    reader.dataset.readerTheme = settings.theme;
+    reader.style.setProperty('--lib-read-size', `${settings.size}px`);
+    reader.style.setProperty('--lib-read-lh', spacingMap[settings.spacing] || '2');
+
+    const sizeValue = document.querySelector<HTMLElement>('[data-reader-size-value]');
+    if (sizeValue) sizeValue.textContent = String(settings.size);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-reader-theme-btn]').forEach((btn) => {
+      const on = btn.dataset.readerThemeBtn === settings.theme;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('border-teal-700', on);
+      btn.classList.toggle('border-stone-200', !on);
+      btn.classList.toggle('dark:border-stone-700', !on);
+      btn.classList.toggle('bg-teal-100/40', on);
+      btn.classList.toggle('dark:bg-teal-900/20', on);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-reader-spacing]').forEach((btn) => {
+      const on = btn.dataset.readerSpacing === settings.spacing;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('bg-stone-900', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('dark:bg-white', on);
+      btn.classList.toggle('dark:text-stone-900', on);
+    });
+  };
+
+  apply();
+
+  const sheet = document.querySelector<HTMLElement>('[data-reader-sheet]');
+  const backdrop = document.querySelector<HTMLElement>('[data-reader-backdrop]');
+
+  const openSheet = () => {
+    if (!sheet || !backdrop) return;
+    sheet.classList.add('is-open');
+    backdrop.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('lib-sheet-open');
+  };
+  const closeSheet = () => {
+    if (!sheet || !backdrop) return;
+    sheet.classList.remove('is-open');
+    backdrop.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('lib-sheet-open');
+  };
+
+  document.querySelector('[data-reader-open]')?.addEventListener('click', openSheet);
+  document.querySelector('[data-reader-close]')?.addEventListener('click', closeSheet);
+  backdrop?.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-reader-size]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.readerSize || 0);
+      settings.size = Math.min(23, Math.max(14, settings.size + delta));
+      save(settings);
+      apply();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-reader-theme-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      settings.theme = btn.dataset.readerThemeBtn || 'brown';
+      save(settings);
+      apply();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-reader-spacing]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      settings.spacing = btn.dataset.readerSpacing || 'normal';
+      save(settings);
+      apply();
+    });
+  });
+
+  // ===== اختبار المقال =====
+  const KEY_QUIZ = 'cormozi:lib:articleQuiz';
+  const quizAnswers = (() => {
+    try {
+      const raw = localStorage.getItem(KEY_QUIZ);
+      return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    } catch {
+      return {};
+    }
+  })();
+
+  const saveQuiz = () => {
+    try {
+      localStorage.setItem(KEY_QUIZ, JSON.stringify(quizAnswers));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-reader-quiz]').forEach((group) => {
+    const qid = group.dataset.readerQuiz || '';
+    const opts = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-quiz-opt]'));
+    const noteEl = group.querySelector<HTMLElement>(`[data-quiz-note="${qid}"]`);
+    const correct = Number(opts[0]?.dataset.correct || 0);
+
+    const paint = () => {
+      const chosen = quizAnswers[qid];
+      opts.forEach((btn) => {
+        const o = Number(btn.dataset.option || 0);
+        const isChosen = chosen === o;
+        const showCorrect = chosen !== undefined && o === correct;
+        btn.classList.toggle('border-emerald-500', showCorrect);
+        btn.classList.toggle('bg-emerald-500/15', showCorrect);
+        btn.classList.toggle('border-rose-400', isChosen && o !== correct);
+        btn.classList.toggle('bg-rose-500/10', isChosen && o !== correct);
+        btn.setAttribute('aria-pressed', String(isChosen));
+      });
+      if (chosen !== undefined && noteEl) {
+        noteEl.textContent = `${chosen === correct ? '✅' : '❌'} ${opts[0]?.dataset.note || ''}`;
+        noteEl.classList.remove('hidden');
+        noteEl.classList.toggle('text-emerald-600', chosen === correct);
+        noteEl.classList.toggle('dark:text-emerald-400', chosen === correct);
+        noteEl.classList.toggle('text-rose-600', chosen !== correct);
+        noteEl.classList.toggle('dark:text-rose-400', chosen !== correct);
+      }
+    };
+    paint();
+
+    opts.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        quizAnswers[qid] = Number(btn.dataset.option || 0);
+        saveQuiz();
+        paint();
+        touchActivity();
+      });
+    });
+  });
+</script>

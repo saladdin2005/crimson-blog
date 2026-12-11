@@ -1,0 +1,453 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import LibraryCover from '../../../../../components/library/LibraryCover.astro';
+import LibraryNav from '../../../../../components/library/LibraryNav.astro';
+import SaveButton from '../../../../../components/library/SaveButton.astro';
+import VocabSheet from '../../../../../components/library/VocabSheet.astro';
+import { posts } from '../../../../../data/library/posts';
+import { stories } from '../../../../../data/library/stories';
+import { renderRich, formatCount, libraryPath, lessonThreadCount } from '../../../../../utils/library';
+import { site, type Lang } from '../../../../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ar' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const L = lang === 'ar';
+const storyList = Object.values(stories);
+
+const copy = {
+  title: L ? 'فيد قرمزي' : 'Cormozi Feed',
+  subtitle: L ? 'قصص وألعاب… ودرس إنجليزي مخفي في كل بوست' : 'Stories, games, and a hidden English lesson in every post.',
+  grid: L ? 'شبكة الاستكشاف' : 'Explore grid',
+  all: L ? 'لك' : 'For you',
+  games: L ? 'ألعاب' : 'Games',
+  series: L ? 'مسلسلات' : 'Series',
+  movies: L ? 'أفلام' : 'Movies',
+  search: L ? 'ابحث عن لعبة، مسلسل، قاعدة…' : 'Search games, series, grammar…',
+  open: L ? 'افتح ثريد الدرس' : 'Open lesson thread',
+  practice: L ? 'مقاطع وأسئلة' : 'Passages & Q&A',
+  comments: L ? 'خطوات الدرس' : 'lesson steps',
+  done: L ? 'مكتمل' : 'Completed',
+  empty: L ? 'مفيش بوستات بالفلتر ده. جرّب حاجة تانية.' : 'No posts match this filter. Try another.',
+  feedTitle: L ? 'درس النهارده' : 'Today’s lesson',
+  feedSub: L ? 'اختار بوست وابدأ من المقطع.' : 'Pick a post and start with the passage.',
+  streak: L ? 'ستريك 7 أيام' : '7-day streak',
+  save: L ? 'احفظ البوست' : 'Save post',
+  saved: L ? 'محفوظ' : 'Saved',
+  likes: L ? 'إعجاب' : 'likes',
+  min: L ? 'د' : 'min',
+};
+
+const kindLabel = (kind: string) =>
+  kind === 'game' ? (L ? 'لعبة' : 'Game') : kind === 'series' ? (L ? 'مسلسل' : 'Series') : L ? 'فيلم' : 'Movie';
+---
+
+<Base lang={lang} title={`${copy.title} · ${site.name[lang]}`} description={copy.subtitle}>
+  <style is:global>
+    body > footer { display: none; }
+    body > [data-scroll-top] { display: none !important; }
+  </style>
+
+  <div class="lib-app lib-feed pb-28">
+    <!-- Top bar -->
+    <header class="lib-feed-top">
+      <div class="flex items-center justify-between gap-3">
+        <a
+          href={libraryPath(lang)}
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-teal-700 dark:text-stone-400 dark:hover:bg-stone-800"
+          aria-label={copy.grid}
+        >
+          <svg class="h-5 w-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0 flex-1 text-center">
+          <p class="font-display text-xl leading-none tracking-tight text-stone-900 dark:text-white">cormozi<span class="text-teal-700 dark:text-teal-400">.</span>feed</p>
+          <p class="mt-1 text-[9px] font-black uppercase tracking-[0.28em] text-stone-400">English from stories</p>
+        </div>
+        <span class="lib-streak" title={copy.streak}>🔥 <span data-feed-streak>0</span></span>
+      </div>
+
+      <label class="lib-search mt-3">
+        <svg class="h-4 w-4 shrink-0 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="sr-only">{copy.search}</span>
+        <input
+          type="search"
+          data-lib-search
+          placeholder={copy.search}
+          class="min-w-0 flex-1 bg-transparent py-2 text-[13px] font-semibold text-stone-800 outline-none placeholder:text-stone-400 dark:text-stone-100"
+          autocomplete="off"
+        />
+      </label>
+    </header>
+
+    <!-- Story circles -->
+    <div class="lib-storyrail mt-3" role="group" aria-label={L ? 'تصفية حسب القصة' : 'Filter by story'}>
+      {storyList.map((st) => (
+        <button type="button" class="lib-story" data-story-filter={st.id} aria-pressed="false">
+          <span class="lib-story-ring">
+            {st.coverImage ? (
+              <img src={st.coverImage} alt="" loading="lazy" class="h-full w-full object-cover" />
+            ) : (
+              <span class="grid h-full w-full place-items-center text-xl">{st.emoji}</span>
+            )}
+          </span>
+          <span class="lib-story-name" dir="ltr">{st.title.en}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Bridge to the main grid -->
+    <a
+      href={libraryPath(lang)}
+      class="lib-explore-entry mt-3 block relative overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm group dark:border-stone-800 dark:bg-stone-900"
+      aria-label={L ? 'افتح شبكة الاستكشاف' : 'Open explore grid'}
+    >
+      <div class="absolute inset-0 z-0 opacity-10 transition-opacity duration-300 group-hover:opacity-20" aria-hidden="true">
+        <img
+          src="/images/library/days-gone.jpg"
+          alt=""
+          loading="lazy"
+          class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+      <div class="relative z-10 p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="lib-pill lib-pill--soft">{L ? 'كل البوستات' : 'All posts'}</span>
+          <span class="text-[10px] font-black text-stone-400">{posts.length}</span>
+        </div>
+        <h3 class="mt-1.5 font-display text-lg leading-tight text-stone-900 dark:text-white">
+          {L ? 'شبكة الاستكشاف' : 'Explore grid'}
+        </h3>
+        <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-black text-teal-700 dark:text-teal-400">
+          <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          {L ? 'افتح الشبكة' : 'Open grid'}
+        </div>
+      </div>
+    </a>
+
+    <!-- Filters -->
+    <div class="lib-feed-intro mt-4">
+      <div>
+        <p class="lib-kicker">{copy.feedTitle}</p>
+        <p class="mt-0.5 text-[12px] font-semibold text-stone-400">{copy.feedSub}</p>
+      </div>
+      <span class="lib-pill lib-pill--soft">{posts.length} posts</span>
+    </div>
+
+    <div class="lib-hscroll mt-3 flex gap-2 pb-1" role="group" aria-label={L ? 'فلترة الفيد' : 'Filter feed'}>
+      <button type="button" class="lib-chip is-active" data-filter="all" aria-pressed="true">{copy.all}</button>
+      <button type="button" class="lib-chip" data-filter="game" aria-pressed="false">{L ? '🎮 ألعاب' : '🎮 Games'}</button>
+      <button type="button" class="lib-chip" data-filter="series" aria-pressed="false">{L ? '📺 مسلسلات' : '📺 Series'}</button>
+      <button type="button" class="lib-chip" data-filter="movie" aria-pressed="false">{L ? '🎬 أفلام' : '🎬 Movies'}</button>
+      <a href={libraryPath(lang)} class="lib-chip lib-chip--explore lib-chip--nav" aria-label={copy.grid}>{L ? 'الشبكة' : 'Grid'}</a>
+      {['A1', 'A2', 'B1', 'B2'].map((lv) => (
+        <button type="button" class="lib-chip" data-filter={lv} aria-pressed="false">{lv}</button>
+      ))}
+    </div>
+
+    <!-- Feed -->
+    <div class="mt-4 flex flex-col gap-6" data-feed>
+      {posts.map((post, index) => {
+        const st = stories[post.story_id];
+        const href = libraryPath(lang, post.slug);
+        const practiceHref = libraryPath(lang, post.slug, 'practice');
+        const steps = lessonThreadCount();
+        return (
+          <article
+            class="lib-feed-card"
+            data-level={post.level}
+            data-kind={st?.kind ?? 'game'}
+            data-story={post.story_id}
+            data-tags={post.hashtags.join(' ')}
+            data-search={`${st?.title.en ?? ''} ${st?.title.ar ?? ''} ${post.title} ${post.caption_ar} ${post.caption_en} ${post.lesson.focus} ${post.lesson.goals.join(' ')} ${post.hashtags.join(' ')}`}
+            data-post-id={post.id}
+          >
+            <!-- Card header -->
+            <div class="flex items-center gap-2.5 px-3.5 pb-2.5 pt-3">
+              <a href={href} class="lib-feed-avatar" aria-label={st?.title.en}>
+                {st?.coverImage ? (
+                  <img src={st.coverImage} alt="" loading="lazy" class="h-full w-full object-cover" />
+                ) : (
+                  <span class="grid h-full w-full place-items-center">{st?.emoji}</span>
+                )}
+              </a>
+              <div class="min-w-0 flex-1">
+                <p class="flex min-w-0 items-center gap-1">
+                  <a href={href} class="truncate text-[13px] font-black text-stone-900 dark:text-white" dir="ltr">{st?.title.en}</a>
+                  <span class="lib-verified" aria-label="verified">✓</span>
+                </p>
+                <p class="flex items-center gap-1.5 text-[10px] font-bold text-stone-400">
+                  <span>{kindLabel(st?.kind ?? 'game')}</span>
+                  <span aria-hidden="true">·</span>
+                  <span dir="ltr">cormozi.english</span>
+                </p>
+              </div>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <span class="lib-badge-done hidden items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[9px] font-black text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  {copy.done}
+                </span>
+                <span class="lib-level-pill">{post.level}</span>
+              </div>
+            </div>
+
+            <!-- Cover -->
+            <a href={href} class="lib-feed-cover group block" aria-label={`${copy.open}: ${post.title}`}>
+              <LibraryCover
+                variant={post.cover}
+                image={post.coverImage}
+                fit={post.coverFit}
+                class="lib-cover"
+                alt={`غلاف ${post.title}`}
+              />
+              <span class="lib-cover-kind">{kindLabel(st?.kind ?? 'game')}</span>
+              <div class="lib-cover-shade" aria-hidden="true"></div>
+              <div class="lib-cover-copy">
+                <p class="text-[10px] font-black uppercase tracking-[0.28em] text-amber-300/90" dir="ltr">Lesson {String(index + 1).padStart(2, '0')}</p>
+                <h2 class="font-display mt-0.5 text-2xl leading-tight text-white" dir="ltr">{post.title}</h2>
+                <p class="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-black text-white/90 backdrop-blur">
+                  <span>{post.lesson.focus}</span>
+                  <span class="opacity-60">·</span>
+                  <span>{post.lesson.minutes} {copy.min}</span>
+                </p>
+              </div>
+            </a>
+
+            <!-- Actions -->
+            <div class="px-3.5 pt-2.5">
+              <div class="flex items-center gap-0.5">
+                <button
+                  type="button"
+                  class="lib-like-heart grid h-10 w-10 place-items-center rounded-full text-stone-700 transition hover:bg-stone-100 active:scale-90 dark:text-stone-200 dark:hover:bg-stone-800"
+                  data-post-like={post.id}
+                  data-base={post.likes}
+                  aria-pressed="false"
+                  aria-label={L ? 'إعجاب' : 'Like'}
+                >
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <a href={`${href}#comments`} class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-stone-600 transition hover:text-teal-700 dark:text-stone-300" aria-label={`${copy.comments}: ${post.title}`}>
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span class="text-xs font-bold">{steps}</span>
+                </a>
+                <a href={practiceHref} class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-stone-600 transition hover:text-teal-700 dark:text-stone-300" aria-label={`${copy.practice}: ${post.title}`}>
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span class="hidden text-xs font-bold sm:inline">{copy.practice}</span>
+                </a>
+                <SaveButton
+                  id={post.id}
+                  type="post"
+                  variant="icon"
+                  label={copy.save}
+                  savedLabel={copy.saved}
+                  class="ms-auto"
+                />
+                <span class="text-[11px] font-black text-stone-400">
+                  <span data-like-count>{formatCount(post.likes)}</span>
+                </span>
+              </div>
+
+              <p class="mt-0.5 text-[11px] font-bold text-stone-400">
+                <span data-finished>{formatCount(post.finished)}</span> {L ? 'أكملوا الدرس' : 'finished the lesson'}
+                <span class="mx-1.5 opacity-40">·</span>
+                <span class="text-teal-700 dark:text-teal-400">{post.lesson.focus}</span>
+              </p>
+
+              <!-- Caption -->
+              <div class="mt-2 text-[13.5px] leading-7 text-stone-700 dark:text-stone-300" set:html={renderRich(post.caption_ar)} />
+              <p class="mt-0.5 text-[12px] italic text-stone-400" dir="ltr" lang="en">{post.caption_en}</p>
+
+              <!-- What you'll learn -->
+              <div class="lib-learn-box mt-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="lib-learn-icon">🎯</span>
+                  <span class="text-[10px] font-black uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">{L ? 'هتتعلم' : 'You will learn'}</span>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  {post.lesson.goals.map((goal) => (
+                    <span class="lib-learn-chip">{goal}</span>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Hashtags -->
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                {post.hashtags.map((tag) => (
+                  <button type="button" class="lib-tag bg-stone-100 text-stone-600 hover:bg-teal-100 hover:text-teal-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-teal-900/40" data-tag={tag} dir="ltr">#{tag}</button>
+                ))}
+              </div>
+
+              <!-- CTAs -->
+              <div class="mt-3 grid grid-cols-[1fr_auto] gap-2">
+                <a href={href} class="lib-cta lib-cta--primary">
+                  {copy.open}
+                  <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+                <a href={practiceHref} class="lib-cta lib-cta--soft" aria-label={copy.practice}>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span class="hidden sm:inline">{copy.practice}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="mt-6 hidden rounded-2xl border border-dashed border-stone-300 p-6 text-center text-sm font-bold text-stone-400 dark:border-stone-700" data-empty>
+      {copy.empty}
+    </p>
+  </div>
+
+  <LibraryNav lang={lang} active="feed" />
+  <VocabSheet />
+</Base>
+
+<script>
+  import { getStreak } from '../../../../../utils/library-store';
+
+  const KEY_LIKES = 'cormozi:lib:likes';
+  const KEY_DONE = 'cormozi:lib:completed';
+
+  const read = <T,>(key: string, fallback: T): T => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const write = (key: string, value: unknown) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const likes = read<Record<string, boolean>>(KEY_LIKES, {});
+  const done = read<Record<string, boolean>>(KEY_DONE, {});
+  const streakEl = document.querySelector<HTMLElement>('[data-feed-streak]');
+  if (streakEl) streakEl.textContent = String(getStreak());
+
+  // Likes
+  document.querySelectorAll<HTMLButtonElement>('[data-post-like]').forEach((btn) => {
+    const id = btn.dataset.postLike || '';
+    const base = Number(btn.dataset.base || 0);
+    const card = btn.closest<HTMLElement>('[data-post-id]');
+    const countEl = card?.querySelector<HTMLElement>('[data-like-count]');
+    const heart = btn.querySelector('svg');
+
+    const paint = (liked: boolean) => {
+      btn.setAttribute('aria-pressed', String(liked));
+      btn.classList.toggle('text-teal-700', liked);
+      btn.classList.toggle('dark:text-teal-400', liked);
+      if (heart) {
+        heart.setAttribute('fill', liked ? 'currentColor' : 'none');
+        heart.style.color = liked ? '#a61830' : '';
+      }
+      if (countEl) {
+        const n = base + (liked ? 1 : 0);
+        countEl.textContent = n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K` : String(n);
+      }
+    };
+    paint(Boolean(likes[id]));
+    btn.addEventListener('click', () => {
+      const next = !likes[id];
+      likes[id] = next;
+      write(KEY_LIKES, likes);
+      paint(next);
+      btn.classList.remove('is-liked');
+      void btn.offsetWidth;
+      if (next) btn.classList.add('is-liked');
+    });
+  });
+
+  // Completion badge
+  document.querySelectorAll<HTMLElement>('[data-post-id]').forEach((card) => {
+    if (done[card.dataset.postId || '']) {
+      const badge = card.querySelector<HTMLElement>('.lib-badge-done');
+      badge?.classList.remove('hidden');
+      badge?.classList.add('inline-flex');
+    }
+  });
+
+  // Filters
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.lib-feed-card'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.lib-chip'));
+  const storyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-story-filter]'));
+  const search = document.querySelector<HTMLInputElement>('[data-lib-search]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let activeFilter = 'all';
+  let activeStory = '';
+
+  const apply = () => {
+    const q = (search?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const level = card.dataset.level || '';
+      const kind = card.dataset.kind || '';
+      const tags = (card.dataset.tags || '').toLowerCase();
+      const hay = (card.dataset.search || '').toLowerCase();
+      const filterOk =
+        activeFilter === 'all' ||
+        level === activeFilter ||
+        kind === activeFilter ||
+        tags.split(/\s+/).includes(activeFilter.toLowerCase());
+      const storyOk = !activeStory || card.dataset.story === activeStory;
+      const searchOk = !q || hay.includes(q);
+      const show = filterOk && storyOk && searchOk;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    empty?.classList.toggle('hidden', visible !== 0);
+
+    chips.forEach((chip) => {
+      const on = (chip.dataset.filter || 'all') === activeFilter;
+      chip.setAttribute('aria-pressed', String(on));
+      chip.classList.toggle('is-active', on);
+    });
+    storyButtons.forEach((btn) => {
+      const on = (btn.dataset.storyFilter || '') === activeStory;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('is-active', on);
+    });
+  };
+
+  const setFilter = (value: string) => {
+    activeFilter = value;
+    activeStory = '';
+    const url = new URL(window.location.href);
+    if (value === 'all') url.searchParams.delete('tag');
+    else url.searchParams.set('tag', value);
+    url.searchParams.delete('story');
+    history.replaceState({}, '', url);
+    apply();
+  };
+
+  chips.forEach((chip) => chip.addEventListener('click', () => setFilter(chip.dataset.filter || 'all')));
+  storyButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      activeStory = activeStory === (btn.dataset.storyFilter || '') ? '' : btn.dataset.storyFilter || '';
+      activeFilter = 'all';
+      apply();
+      window.scrollTo({ top: document.querySelector('[data-feed]')?.getBoundingClientRect().top ?? 0, behavior: 'smooth' });
+    }),
+  );
+  search?.addEventListener('input', apply);
+  document.querySelectorAll<HTMLElement>('[data-tag]').forEach((tag) => {
+    tag.addEventListener('click', () => {
+      if (search) search.value = tag.dataset.tag || '';
+      activeFilter = 'all';
+      activeStory = '';
+      apply();
+    });
+  });
+
+  const initialTag = new URLSearchParams(window.location.search).get('tag');
+  if (initialTag) setFilter(initialTag);
+  else apply();
+</script>
