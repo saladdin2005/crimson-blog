@@ -66,6 +66,8 @@ But the harsh and beautiful truth at once is that the play is broadcast live fro
 
 Ponder this sentence well: “The first rehearsal for life is life itself.” Every morning you wake up grumbling about its monotony, every meal you eat in haste while your mind wanders in next year's plans, and every passing conversation with a friend to which you give no full attention — these small details are not an introduction to life, but the very fabric of life.
 
+<img src="/images/waiting-room-inline-2.jpg" alt="An elderly man contemplating the shadow of a boy playing ball on the wall" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ## The View of Ancient Philosophy: Seneca's Warning Across the Centuries
 
 This crisis was not born of the modern era or the pressures of technology and social media that show us the lives of others as if they were a permanent celebration. More than two thousand years ago, the Roman Stoic philosopher Lucius Seneca noticed how people squander their lives in anticipation.
@@ -116,6 +118,8 @@ There will never come a day when all your affairs are one hundred percent in ord
 
 Life is perceived through the senses before ideas. When you drink your morning coffee, drink it without scrolling through your phone. Feel the warmth of the cup in your hands, breathe in its aroma, and taste its delicious bitterness. When you walk in the street, notice the movement of the air on your face, and the colours of the sky at sunset. These simple sensory moments are what break the dominance of thinking about the future and bring your soul back to your body in the present moment.
 
+<img src="/images/waiting-room-inline-3.jpg" alt="A woman holding a bouquet of flowers by the sea with a seagull flying" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ### 4. Separate “Achievement” from “Deserving Life”
 
 You do not have to prove your worth through a superhuman achievement in order to grant yourself joy or rest. You have the right to laugh, to enjoy your time, and to feel gratitude for what you have today, even if you are still halfway toward your great goals.
@@ -123,6 +127,8 @@ You do not have to prove your worth through a superhuman achievement in order to
 ## Conclusion: The Train Is Moving Now
 
 Imagine that you are a traveller on a train crossing breathtaking landscapes: green mountains, flowing rivers, and quiet villages bathed in sunlight. But throughout the journey you sit hunched over your bags, arranging and rearranging them, and looking at your watch anxiously, waiting to reach the final station so that you can enjoy the trip. And when the train finally stops, you discover that the journey is over, and that you did not look out of the window even once.
+
+<img src="/images/waiting-room-inline-1.jpg" alt="Two people driving a convertible on a dirt road toward the mountains" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 Your real life is not there in tomorrow. It is not waiting for a promotion, a certificate, a sum of money, or a person who comes to save you from monotony. Your real life is this breath that enters your chest now, these words that your eye reads in this moment, and this heart that beats within your ribs. Open the window of the train and look around you; the show began long ago.
 
