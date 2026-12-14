@@ -4,7 +4,7 @@ description: "In a mental “waiting room” we spend our years, postponing our 
 lang: en
 category: articles
 date: 2026-12-13
-image: "/images/waiting-room-cover.jpg"
+image: "/images/waiting-room-new-cover.jpg"
 author: you
 tags: [philosophy, psychology, awareness, time, happiness]
 readTime: 13
@@ -14,7 +14,7 @@ Sometimes in the evening a person sits, staring at a cup of tea cooling slowly o
 
 This feeling is not merely a passing state of boredom; it is a deep psychological and philosophical phenomenon that millions of people live through in silence. We spend our years in a mental “waiting room”, watching the days pass behind the glass, postponing our joy, our wonder and our comfort to a vague appointment we call “when things settle down”. So what makes our mind steal the present moment from us and convince us that life has not begun yet?
 
-<img src="/images/waiting-room-portrait.jpg" alt="A girl throwing a paper plane in a field at sunset" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+<img src="/images/waiting-room-new-portrait.jpg" alt="A young girl gazing into the distance in the golden sunset light" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## The Illusion of the Final Station: Why Do We Tie Life to a Condition?
 
