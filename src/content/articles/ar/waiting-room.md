@@ -4,7 +4,7 @@ description: "في «قاعة انتظار» ذهنية نقضي سنواتنا�
 lang: ar
 category: articles
 date: 2026-12-13
-image: "/images/waiting-room-new-cover.jpg"
+image: "/images/waiting-room-final-cover.jpg"
 author: you
 tags: [فلسفة, علم نفس, وعي, وقت, سعادة]
 readTime: 13
@@ -14,7 +14,7 @@ readTime: 13
 
 هذا الشعور ليس مجرد حالة عابرة من الملل، بل هو ظاهرة نفسية وفلسفية عميقة يعيشها ملايين البشر بصمت. نحن نقضي سنواتنا في «قاعة انتظار» ذهنية، نراقب الأيام وهي تمر من خلف الزجاج، ونؤجل فرحنا ودهشتنا وراحتنا إلى موعد غامض نسميه «عندما تستقر الأمور». فما الذي يجعل عقلنا يسرق منا اللحظة الراهنة ويقنعنا أن الحياة لم تبدأ بعد؟
 
-<img src="/images/waiting-room-new-portrait.jpg" alt="فتاة تنظر إلى الأفق في ضوء الغروب" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+<img src="/images/waiting-room-final-portrait.jpg" alt="فتاة شابة بشعر مبعثر تنظر إلى الكاميرا" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## وهم المحطة الأخيرة: لماذا نربط الحياة بشرط؟
 
