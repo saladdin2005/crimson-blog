@@ -24,6 +24,8 @@ In this article we will take a short and enjoyable journey into one of humanity�
 
 Let’s begin.
 
+<img src="/images/child-language/img-1.webp" alt="A word cloud about language, learning and translation" style="display:block;width:100%;max-width:440px;margin:2rem auto;border-radius:0.9rem;" />
+
 ## First: The Story Begins Before You Speak
 
 Did you know that a child begins learning language while still in its mother’s womb?
@@ -35,6 +37,8 @@ So the first lesson in language is music before words.
 Then comes the second surprise. In 1984, psychologists Janet Werker and Richard Tees published a study in the journal Infant Behavior and Development in which they found that infants aged six to eight months can distinguish sounds that do not exist in their parents’ language. That is, a little Arab child hears the difference between Indian or African sounds that its parents do not know. But after reaching about ten or twelve months, this ability begins to recede. Their brain decides: “These sounds I do not need, I will focus on my parents’ language.”
 
 Imagine that: we are all born “citizens of every language in the world,” then the brain shuts the doors it does not need.
+
+<img src="/images/child-language/img-2.webp" alt="A human tongue covered with the flags of different countries" style="display:block;width:100%;max-width:640px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## Second: A Child Does Not Learn From a Screen
 
@@ -154,6 +158,8 @@ You may ask: all this is beautiful, but why tire ourselves with a new language?
 The Austrian philosopher Ludwig Wittgenstein wrote in “Tractatus Logico-Philosophicus” (proposition 5.6) a sentence that became one of the most famous things said about language. With a close meaning: the limits of my language are the limits of my world.
 
 Think about it for a moment. Every new language you learn does not give you words only, but gives you a new way of seeing the world, new people you can understand, and books, films and ideas that were closed to you.
+
+<img src="/images/child-language/img-3.webp" alt="Quote: A different language is a different vision of life — Federico Fellini" style="display:block;width:100%;max-width:480px;margin:2rem auto;border-radius:0.9rem;" />
 
 The Kenyan writer Ngũgĩ wa Thiong'o wrote in “Decolonising the Mind: The Politics of Language in African Literature” (1986) that language is not only a tool of communication but a vessel of culture and memory, and that when peoples lose their languages they lose part of their story. That is why we value our mother tongue, and at the same time open windows onto the languages of others without losing ourselves.
 
