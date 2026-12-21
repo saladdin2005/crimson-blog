@@ -33,11 +33,15 @@ The name "Tassili n'Ajjer" is usually translated as "Plateau of Rivers" [3], and
 
 No engineer cut Sefar's streets. They are sandstone carved by water and then wind over long ages, until it became what UNESCO calls "forests of rock" [2]. Visitors divide it into "Black Sefar" and "White Sefar" according to the colour of the rock [13].
 
+![Engraved rock slabs under heavy clouds](/images/sifar-4.jpg)
+
 People did inhabit its rock shelters and paint on their walls. But we found no scientific source that proves it is "the largest petrified city in the world."
 
 ## Who Discovered It?
 
 The Tuareg knew these paintings before any European, and they were guides for the explorers who came to them [4]. In 1933 the French officer Brenans drew attention to the paintings of the Tassili [2][3].
+
+![A Tuareg man looking at giraffe engravings on a dark rock wall](/images/sifar-3.jpg)
 
 Then came the great moment. In 1956 the French scholar Henri Lhote set out with a caravan of 30 camels, accompanied by painters and a photographer, led by the guide Jebrine Ag Mohamed. The team reached Sefar in March 1957 [1].
 
@@ -64,7 +68,11 @@ The most famous paintings of Sefar belong to the "Round Heads" style, the oldest
 - The researcher Jitka Soukopova: between 9,500 and 7,500 years before present [5].
 - A study by Norbert Mercier (2012) on sediments from Sefar and Tin Tazarift: it points to around 9,000 to 10,000 years [6]. It dates the sediments, not the paint itself.
 
+![White Round Heads paintings on a red rock wall in Tassili n'Ajjer](/images/sifar-2.jpg)
+
 The Sahara was wet then, and the makers of these paintings were hunters and plant gatherers who knew pottery [5]. Then came after them the paintings of cattle herders, then horses, then camels. As if the walls were a diary of a climate drying slowly [2].
+
+![Engravings of giraffes on a rock face in the desert](/images/sifar-6.jpg)
 
 ## What Do the Paintings Mean?
 
@@ -130,7 +138,11 @@ Novels are beautiful fiction, not historical sources.
 
 ## If You Want to Visit It
 
-Entry requires a permit and a guide, and the route is a hard walk accompanied by donkeys carrying the luggage [13]. Do not wet a painting, do not touch it, and do not take a stone.
+Entry requires a permit and a guide, and the route is a hard walk accompanied by donkeys carrying the luggage [13].
+
+![A visitor and a guide sitting beneath a painted rock shelter](/images/sifar-5.jpg)
+
+Do not wet a painting, do not touch it, and do not take a stone.
 
 ## The Bottom Line
 
