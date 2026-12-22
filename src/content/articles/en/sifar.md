@@ -13,7 +13,7 @@ readTime: 12
 
 *Cormozi Magazine · December 2026*
 
-![The Great God in Tassili n'Ajjer and a Tuareg man in front of the rock painting](/images/sifar.jpg)
+![Rock formations in Tassili n'Ajjer surrounded by sand](/images/sifar.jpg)
 
 You walk between tall rock walls. Passages like alleys, and squares like plazas. Then you raise your head and see a white figure taller than two men, opening its arms, with people around it raising their hands toward it.
 
