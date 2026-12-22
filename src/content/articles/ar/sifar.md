@@ -4,8 +4,8 @@ description: "تحقيق في أشهر حكايات سيفار: من الإله 
 lang: ar
 category: art
 date: 2026-12-21
-banner: "/images/sifar.jpg"
-image: "/images/sifar.jpg"
+banner: "/images/sifar-hero.jpg"
+image: "/images/sifar-hero.jpg"
 author: you
 tags: [سيفار, طاسيلي ناجر, فن صخري, الجزائر, أساطير]
 readTime: 12
@@ -13,7 +13,7 @@ readTime: 12
 
 *مجلة قرمزي · ديسمبر 2026*
 
-![تكوينات صخرية في طاسيلي ناجر تحيط بها الرمال](/images/sifar.jpg)
+![شخصان يمشيان بين أعمدة صخرية وكثبان رملية في طاسيلي ناجر](/images/sifar-hero.jpg)
 
 تمشي بين جدران صخرية عالية. ممرات تشبه الأزقة، وساحات تشبه الميادين. ثم ترفع رأسك فترى كائناً أبيض أطول من رجلين، يفتح ذراعيه، وحوله أشخاص يرفعون أيديهم إليه.
 

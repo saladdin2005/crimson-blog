@@ -4,8 +4,8 @@ description: "An investigation into the most famous stories of Sefar: from the G
 lang: en
 category: art
 date: 2026-12-21
-banner: "/images/sifar.jpg"
-image: "/images/sifar.jpg"
+banner: "/images/sifar-hero.jpg"
+image: "/images/sifar-hero.jpg"
 author: you
 tags: [Sefar, Tassili n'Ajjer, rock art, Algeria, myths]
 readTime: 12
@@ -13,7 +13,7 @@ readTime: 12
 
 *Cormozi Magazine · December 2026*
 
-![Rock formations in Tassili n'Ajjer surrounded by sand](/images/sifar.jpg)
+![Two people walking among rock pillars and sand dunes in Tassili n'Ajjer](/images/sifar-hero.jpg)
 
 You walk between tall rock walls. Passages like alleys, and squares like plazas. Then you raise your head and see a white figure taller than two men, opening its arms, with people around it raising their hands toward it.
 
