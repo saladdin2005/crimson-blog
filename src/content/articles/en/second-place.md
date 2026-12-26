@@ -1,9 +1,10 @@
 ---
-title: "Second Place: The First Losers"
+title: "The Second Is the First Person to Lose… Who Said That?"
 description: "Is second place really a loser? A journey through psychology, history and scientific evidence about the person standing one step behind the summit: from the Barcelona Olympics to Wallace, Aldrin and Kiviat."
 lang: en
 category: articles
 date: 2026-12-26
+image: "/images/second-place-cover.jpg"
 author: you
 tags: [psychology, sports, ambition, social comparison, loss]
 readTime: 15
