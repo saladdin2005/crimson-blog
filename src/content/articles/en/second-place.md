@@ -32,6 +32,8 @@ He beat the whole world except one human being, and yet he looks as if he has ju
 
 This is the runner-up.
 
+<img src="/images/second-place-5.webp" alt="An athlete wearing number 2 seen from behind, watching the winner raise the trophy on the podium" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 And there is a cruel sentence that follows him: "Second place is the first loser."
 
 A short, shiny sentence, good enough to print on a T-shirt.
@@ -41,6 +43,8 @@ And it was in fact printed on T-shirts in the 1990s.
 No one knows for certain who coined it, but it belongs to the same mood that produced a famous slogan Nike raised on its billboards during the 1996 Atlanta Olympics: "You don't win silver, you lose gold."
 
 The slogan sparked widespread anger, and among the angry were athletes who know the taste of silver.
+
+<img src="/images/second-place-1.webp" alt="A silver medal marked 2 lying on the track while the winner celebrates in the background" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 But why has the idea stuck?
 
@@ -97,6 +101,8 @@ Third place looked happier than second.
 
 The one who lost to the silver medalist was happier than him.
 
+<img src="/images/second-place-9.webp" alt="A silver medal marked 2 in focus and a gold medal marked 1 blurred behind it" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 How?
 
 The secret is in two words: "If only..."
@@ -126,6 +132,8 @@ Then the Briton Arnold Jackson appeared as if out of nowhere and beat him by a t
 A tenth of a second.
 
 Less than the blink of an eye.
+
+<img src="/images/second-place-11.webp" alt="Two runners wearing numbers 2 and 1 in a track race, the first crossing the finish line and the second chasing him" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 The years passed, and Kiviat reached the age of ninety-one, and said in a newspaper interview:
 
@@ -191,6 +199,8 @@ In 1954 the psychologist Leon Festinger presented "social comparison theory," wh
 
 In other words: you do not know if you are fast until someone runs beside you.
 
+<img src="/images/second-place-6.webp" alt="A white chess piece marked 2 fallen in the shadow before the black king standing in a beam of light" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 Then the world of today arrived and enlarged the track.
 
 You no longer compare yourself with the neighbour's son, but with the best version of eight billion humans, filtered, lit up and showing on your screen before you wash your face.
@@ -201,6 +211,8 @@ It knows "most viewed," "number one" and "trending."
 
 So a dangerous illusion creeps into us: if you are not first you are invisible, and if you are invisible you are nothing.
 
+<img src="/images/second-place-2.webp" alt="A child sitting alone in a dark room looking through the window at the trophy winner outside" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 And we carry this illusion into our homes.
 
 A child comes home happy with an excellent grade, and then comes the question that extinguishes everything: "And who came first?"
@@ -210,6 +222,8 @@ In that moment the child does not learn to strive.
 He learns that joy is forbidden as long as someone is ahead of him.
 
 And there will always be someone ahead of him.
+
+<img src="/images/second-place-4.webp" alt="A child sitting on the ground beneath the huge shadow of a golden trophy" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 ## A Second Who Changed the World
 
@@ -301,6 +315,8 @@ Anger after loss can be healthy, and the silver medalist's tear is no shame.
 
 Whoever loss does not hurt perhaps did not want to win.
 
+<img src="/images/second-place-3.webp" alt="A person climbing stone steps toward a golden trophy at the top" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 The problem is not saying: "I want to be first."
 
 The problem is when you say: "If I am not first, I am worth nothing."
@@ -348,6 +364,8 @@ But what we have read suggests four questions worth asking yourself after any cl
 - What do I have in my hands from this experience? Turn "if only I had" into "next time I will...". The first spins in the past, and the second walks forward.
 - Do I still want this race? If the answer is yes, return to it. And if it is no, perhaps you were running on a track someone else chose for you.
 
+<img src="/images/second-place-12.webp" alt="A person sitting curled up on dark stairs with a golden trophy at the top" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 ## The Final Scene
 
 Let us return to the podium.
@@ -366,9 +384,13 @@ He hurt and did not complain.
 
 And he reached a place where only one person separates him from the top of the world.
 
+<img src="/images/second-place-10.webp" alt="A person sitting on a rocky ledge looking at someone standing on a mountain peak raising a trophy" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
+
 He now thinks he lost.
 
 Perhaps he needs a night to cry, and that is his right too.
+
+<img src="/images/second-place-7.webp" alt="An athlete sitting alone on a bench with a silver medal, looking through a bright doorway at the winner holding a trophy" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 But if you could whisper something to him, say: the result tells you where you stood today.
 
@@ -377,6 +399,8 @@ It does not tell you who you are, nor where you will stand tomorrow.
 Second place is not the first loser.
 
 Second place is the closest person to the next attempt.
+
+<img src="/images/second-place-8.webp" alt="A person sitting on a block marked 2 at sunset" style="display:block;width:100%;max-width:420px;margin:2rem auto;border-radius:0.9rem;" />
 
 And you?
 
