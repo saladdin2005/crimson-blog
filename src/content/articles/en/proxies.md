@@ -4,7 +4,7 @@ description: "A critical reading of Proxies: from a man confessing in the snow t
 lang: en
 category: articles
 date: 2026-12-29
-image: "/images/proxies-cover.jpg"
+image: "https://i.pinimg.com/736x/a6/48/a3/a648a3385079964bea502310a1a95b20.jpg"
 author: you
 tags: [cinema, film, Netflix, criticism, psychology]
 readTime: 15
